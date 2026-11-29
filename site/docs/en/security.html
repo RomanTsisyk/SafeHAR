@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and privacy · SafeHAR Docs</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body data-ui="{&quot;copy&quot;: &quot;Copy&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;presscopy&quot;: &quot;Press ⌘C&quot;, &quot;noresults&quot;: &quot;Nothing found.&quot;}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="../../img/icon.png" width="28" height="28" alt=""><span>SafeHAR <span class="muted">Docs</span></span></a>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <ul id="results" hidden></ul>
+    </div>
+    <a class="plink" href="../../index.html">Product page</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side"><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html" aria-current="page">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></aside>
+  <main id="main">
+    <details class="mnav"><summary>Pages</summary><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html" aria-current="page">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></details>
+    <article>
+<h1>Security and privacy</h1>
+<p>What SafeHAR does with your data, what it changes on the phone, and what to keep safe.</p>
+<h2 id="local">What stays on your computer <a class="anchor" href="#local" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li>The app has no telemetry, no update check, no account and no server of its own. It sends no data of its own anywhere.</li><li>Recordings, work files and settings stay on your computer, in the folders listed in <a href="files.html#app-data">Files</a>.</li><li>The phone's own traffic still goes to the real servers it talks to. The proxy only reads it on the way.</li></ul>
+<h2 id="network">Network exposure <a class="anchor" href="#network" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li>The proxy listens on <code>127.0.0.1</code> only. Other computers and phones on your network cannot use it.</li><li>The phone reaches the proxy through <code>adb reverse</code> over USB, not over the network.</li><li>The app and the engine talk over a second <code>127.0.0.1</code> socket. The engine must first send a random token that only the app knows; other connections are closed.</li><li>If the app stops, the engine sees its socket close and stops too. A proxy never runs without the app.</li></ul>
+<h2 id="phone">What changes on the phone <a class="anchor" href="#phone" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="tw"><table><thead><tr><th scope="col">Change</th><th scope="col">When it is undone</th></tr></thead><tbody><tr><td>Global HTTP proxy <code>127.0.0.1:&lt;port&gt;</code></td><td>At Stop, quit, crash, cable pull (watchdog) or the next start. See <a href="recording.html#proxy-off">How recording works</a>.</td></tr><tr><td><code>adb reverse tcp:&lt;port&gt;</code></td><td>At Stop, or at the next start after a crash. It also goes away when adb restarts.</td></tr><tr><td>A watchdog <code>adb shell</code> during a recording</td><td>Ends with the recording.</td></tr><tr><td><code>safehar-ca.crt</code> in Download, and the CA in the user store</td><td>Only when you remove them. See <a href="certificate.html#remove">Remove the certificate</a>.</td></tr></tbody></table></div>
+<p>The app makes no other changes to the phone. It needs no root and installs nothing on the phone.</p>
+<h2 id="ca">The proxy CA <a class="anchor" href="#ca" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The proxy CA is made on your computer the first time it is needed and is unique to your computer. Its <strong>private key</strong> is in the <code>mitmproxy</code> folder of the app data folder.</p>
+<ul><li>Anyone who has this key can read the HTTPS traffic of every phone that trusts the certificate, if they can also put themselves between that phone and the network. Keep the key private; do not copy the app data folder to shared places.</li><li>Install the certificate only on test phones. Remove it when you stop testing.</li><li>To make a new CA, see <a href="certificate.html#new-ca">Make a new certificate</a>.</li><li>The self-test uses a temporary CA and does not touch yours.</li></ul>
+<h2 id="data">Recorded data <a class="anchor" href="#data" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li>With masking on, private values are replaced before anything is written to disk. See <a href="masking.html">Masking</a>.</li><li>Masking cannot be left off by accident: off lasts one recording, and the file name says <code>.UNMASKED</code>.</li><li>Work files and HAR files are readable only by your user account (on macOS and Linux: <code>0600</code>, folders <code>0700</code>).</li><li>The default recordings folder is outside Documents and Desktop, so iCloud and OneDrive do not sync it. The app warns when the folder you choose looks synced.</li><li>For company data, keep the recordings folder on an encrypted disk.</li></ul>
+<h2 id="limits">What the app cannot protect <a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li>Masking is a safety net, not a guarantee. See <a href="masking.html#not-masked">What is not masked</a>.</li><li>Anyone who can use your user account can read your recordings and the CA key.</li><li>A recording shows which hosts and paths an app uses, even when all values are masked.</li><li>Unmasked files hold passwords and tokens in clear text.</li></ul>
+<h2 id="app">The app itself <a class="anchor" href="#app" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li>The app contains the official mitmproxy 12.3.1 build, unchanged. The build checks its SHA-256 against a pinned value for each OS.</li><li>The macOS app is ad-hoc signed and not notarized in this version, so macOS cannot confirm who made it. Download the <code>.dmg</code> only from the project's GitHub Releases page.</li></ul>
+<h2 id="report">Reporting a security problem <a class="anchor" href="#report" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Report it privately to the author through "Report a vulnerability" on the project's GitHub Security page, not in a public issue. Do not attach recordings.</p>
+    </article>
+    <nav class="pager"><a class="pn prev" href="files.html"><span>Previous</span>Files and formats</a><a class="pn next" href="build.html"><span>Next</span>Build from source</a></nav>
+    <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="navsec">On this page</p><ul><li><a href="#local">What stays on your computer</a></li><li><a href="#network">Network exposure</a></li><li><a href="#phone">What changes on the phone</a></li><li><a href="#ca">The proxy CA</a></li><li><a href="#data">Recorded data</a></li><li><a href="#limits">What the app cannot protect</a></li><li><a href="#app">The app itself</a></li><li><a href="#report">Reporting a security problem</a></li></ul></nav>
+</div>
+<script src="../search-index.js"></script>
+<script src="../docs.js"></script>
+</body>
+</html>

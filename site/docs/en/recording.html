@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How recording works · SafeHAR Docs</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body data-ui="{&quot;copy&quot;: &quot;Copy&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;presscopy&quot;: &quot;Press ⌘C&quot;, &quot;noresults&quot;: &quot;Nothing found.&quot;}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="../../img/icon.png" width="28" height="28" alt=""><span>SafeHAR <span class="muted">Docs</span></span></a>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <ul id="results" hidden></ul>
+    </div>
+    <a class="plink" href="../../index.html">Product page</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side"><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html" aria-current="page">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></aside>
+  <main id="main">
+    <details class="mnav"><summary>Pages</summary><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html" aria-current="page">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></details>
+    <article>
+<h1>How recording works</h1>
+<h2 id="start">What Record does <a class="anchor" href="#start" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>When you press <strong>Record</strong>, the app:</p>
+<ol><li>finds mitmdump (the built-in mitmproxy, or the path in Settings) and makes the proxy CA if it does not exist yet;</li><li>picks a port: the port in Settings (default 8090) or, if it is busy, the first free one of the next 19;</li><li>starts mitmdump with the SafeHAR add-on, listening on <code>127.0.0.1:&lt;port&gt;</code> only;</li><li>on the phone, runs <code>adb reverse tcp:&lt;port&gt; tcp:&lt;port&gt;</code>: the phone's <code>127.0.0.1:&lt;port&gt;</code> now leads to this computer over USB;</li><li>remembers the phone's current proxy setting, then sets <code>settings put global http_proxy 127.0.0.1:&lt;port&gt;</code>;</li><li>starts a small <strong>watchdog</strong> shell on the phone (see <a href="#watchdog">below</a>).</li></ol>
+<figure class="shot"><a href="../../img/screens/02-starting-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/02-starting-dark.png"><img src="../../img/screens/02-starting-light.png" alt="Starting" loading="lazy"></picture></a><figcaption>While the proxy starts, the button says Starting….</figcaption></figure>
+<p>A start takes 1–3 seconds. The very first start after an install can take longer, because the app unpacks mitmproxy. If the engine does not start in 90 seconds, the app shows <strong>The engine did not start in 90 s.</strong></p>
+<p>Because the phone reaches the proxy through <code>adb reverse</code>, the phone and the computer do not need to be on the same Wi-Fi, and the proxy is never open to the network.</p>
+<h2 id="during">While recording <a class="anchor" href="#during" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li>Each request is written to disk, already masked, the moment it finishes. The window keeps only one short row per request, so long recordings do not fill the memory.</li><li>The work files are in <code>&lt;recordings folder&gt;/.sessions/&lt;date&gt;_&lt;time&gt;_&lt;phone&gt;/</code> (see <a href="files.html#recordings-folder">Files</a>).</li><li>The phone, the masking and the settings are locked.</li></ul>
+<h2 id="stop">Stop and save <a class="anchor" href="#stop" aria-hidden="true" tabindex="-1">#</a></h2>
+<p><strong>Stop and save</strong> stops the engine, turns the phone proxy off (or puts back the proxy the phone had before), removes the <code>adb reverse</code> rule and writes the HAR file. The entries in the file are sorted by start time. If nothing was recorded, no file is written.</p>
+<h2 id="proxy-off">The proxy is always turned off <a class="anchor" href="#proxy-off" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The phone must never stay with a proxy that leads nowhere: it would have no internet. So the proxy is undone in every case:</p>
+<div class="tw"><table><thead><tr><th scope="col">What happens</th><th scope="col">What turns the proxy off</th><th scope="col">Recording</th></tr></thead><tbody><tr><td><strong>Stop and save</strong></td><td>The app. A proxy the phone had before is put back.</td><td>Saved.</td></tr><tr><td>You close the window or quit</td><td>The app stops and saves first.</td><td>Saved.</td></tr><tr><td>The app crashes or is killed (<code>kill -9</code>)</td><td>The watchdog on the phone, within about a second.</td><td>Recovered at the next start.</td></tr><tr><td>The USB cable is pulled, or adb stops</td><td>The watchdog on the phone.</td><td>The app notices, stops and saves, and shows <strong>… was disconnected</strong>.</td></tr><tr><td>The engine (mitmdump) stops by itself</td><td>The app.</td><td>Saved. Notice <strong>The recording engine stopped (code N)</strong>.</td></tr><tr><td>Log out, shut down, <kbd>Ctrl+C</kbd> in a terminal</td><td>The app, best effort, and the watchdog.</td><td>Recovered at the next start.</td></tr><tr><td>None of the above worked</td><td>The next start of the app. Notice <strong>The last run did not end cleanly. The proxy on … was turned off.</strong></td><td>Recovered at the next start.</td></tr></tbody></table></div>
+<p>If the app dies, the engine also sees that its link to the app is closed and stops by itself. A proxy server never runs without the app.</p>
+<h3 id="watchdog">The watchdog <a class="anchor" href="#watchdog" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The watchdog is one <code>adb shell</code> command that runs on the phone during a recording. It waits until the connection to the computer ends: the app quits or crashes, adb stops, or the cable is pulled. Then it sets the proxy to none (<code>:0</code>), but only if the proxy is still the one SafeHAR set.</p>
+<p>Unlike <strong>Stop and save</strong>, the watchdog does not put back a proxy the phone had before the recording. It sets "no proxy".</p>
+<p>To undo the proxy by hand:</p>
+<div class="code"><pre><code>adb shell settings put global http_proxy :0
+adb reverse --remove-all</code></pre><button type="button" class="copy">Copy</button></div>
+<h2 id="recovery">Crash recovery <a class="anchor" href="#recovery" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>At start, the app looks in <code>&lt;recordings folder&gt;/.sessions/</code> for recordings that were not saved. It writes each one as a HAR file next to the other recordings and shows <strong>Recovered N requests from an unfinished recording</strong>:</p>
+<ul><li><code>&lt;name&gt;.recovered.safe.har</code> when the recording was masked;</li><li><code>&lt;name&gt;.recovered.UNMASKED.har</code> when it was not, or when the app cannot tell.</li></ul>
+<p>Recovered entries are in the order the requests finished, not sorted.</p>
+<figure class="shot"><a href="../../img/screens/16-after-crash-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/16-after-crash-dark.png"><img src="../../img/screens/16-after-crash-light.png" alt="After a crash" loading="lazy"></picture></a><figcaption>The next start after a crash: the requests were recovered and the phone proxy was turned off.</figcaption></figure>
+<p>The app recovers only from the recordings folder that is set now. If you changed the folder after a crash, set it back, start the app once, then change it again.</p>
+<h2 id="passthrough">Hosts that are passed through <a class="anchor" href="#passthrough" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A host is not decrypted and not recorded when:</p>
+<ul><li>it is in Settings → <strong>Hosts to pass through</strong>. A name covers its subdomains: <code>example.com</code> also covers <code>api.example.com</code>;</li><li>the phone rejected the proxy certificate for it. The app then lets that host through untouched for the rest of the recording, so the app on the phone keeps working. All such hosts are listed in one notice.</li></ul>
+<p>Passed-through traffic still goes through the proxy to the real server; it is only not read.</p>
+<h2 id="tls">mTLS and company CAs <a class="anchor" href="#tls" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Two settings are for servers that the proxy cannot reach with the defaults:</p>
+<ul><li><strong>Client certificate (mTLS):</strong> for a server that asks for a client certificate. Give a PEM file with the certificate and its private key. The proxy shows it to every server that asks for one.</li><li><strong>Company CA for upstream TLS:</strong> for servers signed by a private CA (test servers often are), or a network that inspects TLS. Give a PEM or DER file. The app adds it to the usual public roots, so public servers stay trusted.</li></ul>
+<p>When the connection from the proxy to a server fails, the notice <strong>Connection from the proxy to … failed</strong> says why and suggests the setting that can help. See <a href="troubleshooting.html#server-tls">Troubleshooting</a>.</p>
+<h2 id="websocket">WebSocket <a class="anchor" href="#websocket" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>WebSocket connections are recorded with their messages. A WebSocket shows in the list when it closes. If it is still open at <strong>Stop and save</strong>, it is saved with the messages up to that moment and the note <em>WebSocket still open when the recording stopped</em>.</p>
+<p>Limits per connection: 5,000 messages; text messages longer than 65,536 characters are cut (after masking). Binary messages are left out of masked files. See <a href="files.html#limits">Files</a>.</p>
+<h2 id="bodies">Body limits <a class="anchor" href="#bodies" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li><strong>Largest body to keep</strong> (default 2 MB, up to 64 MB): a request or response body over the limit is left out of the file. The request itself is still recorded.</li><li>Bodies larger than 4 MB or larger than the limit (whichever is bigger) are streamed through the proxy and never kept. Smaller bodies over the limit get a note of their size; a streamed response gets a "streamed" note, a streamed request body no note.</li><li>With the limit at 0, no body is kept.</li></ul>
+<h2 id="manual">Without a phone <a class="anchor" href="#manual" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Choose <strong>No phone: set the proxy by hand</strong> in the phone menu. <strong>Record</strong> then starts only the proxy, on <code>127.0.0.1:&lt;port&gt;</code>, and the notice shows the address.</p>
+<figure class="shot"><a href="../../img/screens/19-no-phone-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/19-no-phone-dark.png"><img src="../../img/screens/19-no-phone-light.png" alt="No phone" loading="lazy"></picture></a><figcaption>No phone connected: the first screen says what to do.</figcaption></figure>
+<p>Use this for a client <strong>on this computer</strong>, for example a desktop app or a browser. The proxy listens on 127.0.0.1 only, so other devices on the network cannot use it. For HTTPS, the client must trust the proxy CA: the certificate file is <code>mitmproxy-ca-cert.pem</code> in the <code>mitmproxy</code> folder of the <a href="files.html#app-data">app data folder</a>.</p>
+<p>An Android emulator does not need this mode: it is an adb device and is recorded like a phone.</p>
+    </article>
+    <nav class="pager"><a class="pn prev" href="window.html"><span>Previous</span>The window</a><a class="pn next" href="troubleshooting.html"><span>Next</span>Troubleshooting</a></nav>
+    <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="navsec">On this page</p><ul><li><a href="#start">What Record does</a></li><li><a href="#during">While recording</a></li><li><a href="#stop">Stop and save</a></li><li><a href="#proxy-off">The proxy is always turned off</a></li><li><a href="#recovery">Crash recovery</a></li><li><a href="#passthrough">Hosts that are passed through</a></li><li><a href="#tls">mTLS and company CAs</a></li><li><a href="#websocket">WebSocket</a></li><li><a href="#bodies">Body limits</a></li><li><a href="#manual">Without a phone</a></li></ul></nav>
+</div>
+<script src="../search-index.js"></script>
+<script src="../docs.js"></script>
+</body>
+</html>

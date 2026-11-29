@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeHAR: record Android traffic as a safe HAR file</title>
+<meta name="description" content="SafeHAR is a free desktop app that records an Android phone's network traffic with one click and saves it as a HAR file with private data hidden.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="img/icon.png">
+<style>
+:root{
+  --brand:#3B5BDB;--brand-ink:#fff;--brand-soft:#EEF1FF;--brand-text:#3B5BDB;
+  --bg:#fff;--bg-alt:#F6F7FA;--card:#fff;--text:#14171F;--muted:#4A5160;--border:#E2E5EC;
+  --code-bg:#F1F3F8;--shadow:0 1px 2px rgba(20,23,31,.05),0 8px 24px rgba(20,23,31,.07);
+  --warn-bg:#FFF6E0;--warn-border:#E9C46A;--ok:#1B7F4B;
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --brand:#94A8FF;--brand-ink:#0B1030;--brand-soft:#1B2142;--brand-text:#94A8FF;
+    --bg:#0E1016;--bg-alt:#13161E;--card:#171B25;--text:#ECEEF4;--muted:#A9B0C0;--border:#2A3040;
+    --code-bg:#0A0C11;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --warn-bg:#2A2312;--warn-border:#7A6320;--ok:#5FD08F;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+a{color:var(--brand-text)}
+code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--brand);color:var(--brand-ink);padding:10px 16px;border-radius:8px;z-index:100;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+.bar{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;font-size:17px}
+.brand img{width:32px;height:32px;border-radius:8px}
+nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{color:var(--muted);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:14px;white-space:nowrap}
+nav.main a:hover{background:var(--bg-alt);color:var(--text)}
+.lang{display:inline-flex;margin-left:8px}
+.lang select{appearance:none;-webkit-appearance:none;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:var(--text);background-color:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px 28px 6px 12px;min-height:32px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.lang select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media(max-width:820px){nav.main{display:none}.lang{margin-left:auto}}
+/* Wider screens where the menu still does not fit in one row (long labels in some languages): hide it as on phones. */
+header.top.tight nav.main{display:none}header.top.tight .lang{margin-left:auto}
+/* sections */
+section{padding:72px 0}
+section.alt{background:var(--bg-alt);border-block:1px solid var(--border)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(2.1rem,5.5vw,3.5rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.6rem,3.5vw,2.25rem)}
+h3{font-size:1.1rem}
+.lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.eyebrow{color:var(--brand-text);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.sec-head{margin-bottom:36px}
+/* hero */
+.hero{padding:56px 0 64px;background:radial-gradient(900px 400px at 80% -10%,var(--brand-soft),transparent 70%)}
+.hero-grid{display:grid;gap:40px;grid-template-columns:1fr}
+.hero p.lead{margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:var(--brand-ink);padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;box-shadow:var(--shadow);border:0;font-size:1rem}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--brand-text);border:1px solid var(--border);box-shadow:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.88rem;color:var(--muted)}
+.small{font-size:.88rem;color:var(--muted)}
+.frame{border:1px solid var(--border);border-radius:14px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.frame .chrome{display:flex;gap:7px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg-alt)}
+.frame .chrome i{width:11px;height:11px;border-radius:50%;background:var(--border);display:block}
+.frame img{display:block;width:100%;height:auto}
+/* cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--muted)}
+.card h3{margin-bottom:.35em}
+.ico{width:40px;height:40px;border-radius:10px;background:var(--brand-soft);color:var(--brand-text);display:grid;place-items:center;margin-bottom:12px;font-weight:800}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* tour */
+.tour{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.tour{grid-template-columns:1fr 1fr}}
+.shot{margin:0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.shot a{display:block;border-bottom:1px solid var(--border)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:14px 18px;color:var(--muted)}
+/* diagram */
+.flow{display:grid;gap:10px;grid-template-columns:1fr;align-items:stretch}
+.node{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center;box-shadow:var(--shadow)}
+.node strong{display:block}
+.node span{font-size:.88rem;color:var(--muted)}
+.node.accent{border-color:var(--brand);background:var(--brand-soft)}
+.arrow{display:grid;place-items:center;color:var(--brand-text);font-size:.8rem;font-weight:600;text-align:center}
+.arrow b{font-size:1.4rem;line-height:1}
+@media(min-width:900px){.flow{grid-template-columns:1fr auto 1fr auto 1.2fr auto 1fr auto 1fr}.arrow b{display:inline}}
+@media(max-width:899px){.arrow b{display:inline-block;transform:rotate(90deg)}}
+ul.plain{padding-left:1.2em;color:var(--muted)}
+ul.plain li{margin:.3em 0}
+/* steps */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:14px}
+ol.steps>li{counter-increment:s;position:relative;padding:18px 18px 18px 64px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+ol.steps>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700}
+ol.steps p{margin:.2em 0 0;color:var(--muted)}
+.two{display:grid;gap:32px;grid-template-columns:1fr}
+.two>*,.hero-grid>*{min-width:0}
+@media(min-width:900px){.hero-grid{grid-template-columns:5fr 7fr;align-items:center}.two{grid-template-columns:1fr 1fr}}
+/* code */
+.code{position:relative;margin:12px 0}
+.code pre{margin:0;background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:14px 84px 14px 14px;overflow-x:auto;font-size:.86rem;line-height:1.5;color:var(--text)}
+.code .copy{position:absolute;top:8px;right:8px;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-weight:600;font-size:.78rem;line-height:1.5;font-family:inherit}
+.code .copy:hover{border-color:var(--brand)}
+.code .label{font-size:.85rem;color:var(--muted);margin-bottom:4px}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--bg-alt);font-size:.88rem}
+tr:last-child td{border-bottom:0}
+tr.me td{background:var(--brand-soft)}
+kbd{background:var(--code-bg);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-size:.85rem;white-space:nowrap}
+.note{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:12px;padding:14px 16px;margin:18px 0}
+.note p{margin:0}
+/* faq */
+details{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 18px;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brand-text);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details .ans{padding:0 18px 16px;color:var(--muted)}
+details .ans p{margin:.4em 0}
+footer{padding:40px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.92rem}
+footer .cols{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-es="Saltar al contenido" data-de="Zum Inhalt springen">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="img/icon.png" width="32" height="32" alt=""><span>SafeHAR</span></a>
+    <nav class="main" aria-label="Main" data-es-aria-label="Principal" data-de-aria-label="Hauptnavigation">
+      <a href="#why" data-es="Por qué" data-de="Warum">Why</a>
+      <a href="#features" data-es="Funciones" data-de="Funktionen">Features</a>
+      <a href="#how" data-es="Cómo funciona" data-de="So geht&#x27;s">How it works</a>
+      <a href="#tour" data-es="Recorrido" data-de="Funktionsrundgang">Feature tour</a>
+      <a href="#install" data-es="Instalar" data-de="Installation">Install</a>
+      <a href="#use" data-es="Uso" data-de="Nutzung">Use</a>
+      <a href="#safety" data-es="Seguridad" data-de="Sicherheit">Safety</a>
+      <a href="#faq">FAQ</a>
+      <a href="docs/index.html" data-es="Documentación" data-de="Doku">Docs</a>
+    </nav>
+    <div class="lang">
+      <select id="lang-select" aria-label="Language" data-es-aria-label="Idioma" data-de-aria-label="Sprache">
+        <option value="en" lang="en" title="English">EN</option>
+        <option value="es" lang="es" title="Español">ES</option>
+        <option value="de" lang="de" title="Deutsch">DE</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-es="App de escritorio gratuita · versión 0.2.1" data-de="Kostenlose Desktop-App · Version 0.2.1">Free desktop app · version 0.2.1</p>
+      <h1 data-es="Graba el tráfico de tu teléfono Android con un clic" data-de="Nimm den Traffic deines Android-Telefons mit einem Klick auf">Record your Android phone's traffic with one click</h1>
+      <p class="lead" data-es="SafeHAR guarda el tráfico de red de tu teléfono como un archivo HAR con los datos privados ya ocultos. Solo graba: sin map, rewrite ni breakpoints." data-de="SafeHAR sichert den Netzwerkverkehr deines Telefons als HAR-Datei, in der private Daten schon verborgen sind. Er nimmt nur auf: kein Mapping, Umschreiben oder Breakpoints.">SafeHAR saves the network traffic of your phone as a HAR file with private data already hidden. It only records: no map, rewrite or breakpoints.</p>
+      <div class="cta">
+        <a class="btn" href="#install"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span data-es="Descargar para macOS" data-de="Für macOS laden">Get it for macOS</span></a>
+        <a class="btn ghost" href="#how" data-es="Ver cómo funciona" data-de="So funktioniert&#x27;s">See how it works</a>
+        <a class="btn ghost" href="docs/index.html" data-es="Documentación" data-de="Doku">Docs</a>
+      </div>
+      <ul class="chips">
+        <li data-es="Gratis" data-de="Kostenlos">Free</li>
+        <li data-es="Solo local" data-de="Nur lokal">Local only</li>
+        <li data-es="Datos privados ocultos" data-de="Private Daten verborgen">Private data hidden</li>
+      </ul>
+      <p class="small" style="margin-top:14px" data-es="macOS en Apple silicon, unos 125 MB. Windows x64, Mac Intel y Linux x64: instaladores compilados y autoprobados por la CI (la app arranca y mitmproxy escribe un HAR enmascarado). Todavía no probados con un teléfono real." data-de="macOS auf Apple Silicon, etwa 125 MB. Windows x64, Intel-Mac und Linux x64: Installer von der CI gebaut und selbst getestet (die App startet, mitmproxy schreibt eine maskierte HAR). Noch nicht mit einem echten Telefon getestet.">macOS on Apple silicon, about 125 MB. Windows x64, Intel Mac and Linux x64: installers built and self-tested by CI (the app starts, and mitmproxy writes a masked HAR). Not yet tested with a real phone.</p>
+    </div>
+    <div class="frame">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="img/screenshot-dark.png">
+        <img src="img/screenshot.png" width="1600" height="1025" alt="SafeHAR window: a toolbar with the phone selector and Record button, a list of recorded requests and a details pane." data-es-alt="Ventana de SafeHAR: una barra con el selector de teléfono y el botón Grabar, una lista de solicitudes grabadas y un panel de detalles." data-de-alt="SafeHAR-Fenster: eine Leiste mit Telefonauswahl und Aufnehmen-Button, eine Liste aufgenommener Anfragen und ein Detailbereich.">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-es="Por qué" data-de="Warum">Why</p>
+      <h2 data-es="Configurar un proxy a mano es un fastidio" data-de="Einen Proxy von Hand einzurichten nervt">Setting up a proxy by hand hurts</h2>
+      <p class="lead" data-es="Para ver qué envía de verdad una app, normalmente hay que pasar por varios pasos molestos." data-de="Um zu sehen, was eine App wirklich sendet, musst du meist ein paar lästige Schritte durchlaufen.">To see what an app really sends, you usually go through a few unpleasant steps.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><h3 data-es="El teléfono se queda sin internet" data-de="Das Telefon bleibt ohne Internet">The phone is left without internet</h3><p data-es="Activas un proxy en el teléfono, la herramienta falla o se tira del cable, y el teléfono sigue enviando a la nada. SafeHAR siempre desactiva el proxy por ti." data-de="Du schaltest einen Proxy am Telefon ein, das Tool stürzt ab oder das Kabel wird gezogen, und das Telefon sendet ins Leere. SafeHAR schaltet den Proxy immer für dich ab.">You turn on a proxy on the phone, the tool crashes or the cable is pulled, and the phone keeps sending to nowhere. SafeHAR always turns the proxy off for you.</p></article>
+      <article class="card"><h3 data-es="Secretos en los archivos HAR" data-de="Geheimnisse in HAR-Dateien">Secrets in HAR files</h3><p data-es="Un archivo HAR normal puede contener tokens, cookies, contraseñas y números de tarjeta. Enviarlo a un compañero es un riesgo. Aquí, los datos sensibles se enmascaran mientras se graba." data-de="Eine normale HAR-Datei kann Tokens, Cookies, Passwörter und Kartennummern enthalten. Sie an Kollegen zu schicken ist riskant. Hier werden sensible Daten schon beim Aufnehmen maskiert.">A normal HAR file can hold tokens, cookies, passwords and card numbers. Sending it to a colleague is a risk. Here, sensitive data is masked while recording.</p></article>
+      <article class="card"><h3 data-es="Herramientas de pago" data-de="Bezahl-Tools">Paid tools</h3><p data-es="A menudo necesitas una herramienta grande de pago solo para grabar tráfico, o configuras una gratuita a mano. SafeHAR es gratis y funciona nada más instalarlo." data-de="Oft brauchst du ein großes Bezahl-Tool, nur um Traffic aufzunehmen, oder du richtest ein kostenloses von Hand ein. SafeHAR ist kostenlos und läuft sofort.">Often you need a big paid tool just to record traffic, or you set up a free one by hand. SafeHAR is free and works out of the box.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-es="Funciones" data-de="Funktionen">Features</p>
+      <h2 data-es="Todo lo que necesitas para grabar, nada más" data-de="Alles, was du zum Aufnehmen brauchst, nicht mehr">Everything you need to record, nothing more</h2>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></div><h3 data-es="Un clic" data-de="Ein Klick">One click</h3><p data-es="Elige el teléfono (USB) y pulsa Grabar. La app configura el proxy con adb." data-de="Telefon (USB) wählen und auf Aufnehmen drücken. Die App setzt den Proxy per adb.">Pick the phone (USB) and press Record. The app sets the proxy through adb.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 data-es="El proxy siempre se desactiva" data-de="Proxy immer abgeschaltet">Proxy always turned off</h3><p data-es="Tras Detener, al cerrar, tras un fallo (probado con kill -9) o con el cable desconectado: un pequeño watchdog en el teléfono se encarga. Un proxy que quedó por un fallo anterior se deshace en el siguiente inicio." data-de="Nach Stoppen, Beenden, einem Absturz (getestet mit kill -9) oder einem gezogenen Kabel erledigt das ein kleiner Watchdog auf dem Telefon. Ein Proxy nach einem früheren Absturz wird beim nächsten Start zurückgenommen.">After Stop, quit, a crash (tested with kill -9) or a pulled cable: a small watchdog on the phone does it. A proxy left by an earlier crash is undone at the next start.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3 data-es="Enmascarado por defecto" data-de="Standardmäßig maskiert">Masking by default</h3><p data-es="Tokens, cookies, Authorization, contraseñas, correos, números de tarjeta, campos llamados phone o mobile, JWT y parámetros secretos de la URL, también dentro de JSON, formularios y mensajes WebSocket." data-de="Tokens, Cookies, Authorization, Passwörter, E-Mails, Kartennummern, Felder namens phone oder mobile, JWTs, geheime Query-Parameter, auch in JSON, Formularen und WebSocket-Nachrichten.">Tokens, cookies, Authorization, passwords, emails, card numbers, fields named phone or mobile, JWTs, secret query parameters, also inside JSON, forms and WebSocket messages.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></div><h3 data-es="Salida HAR" data-de="HAR-Ausgabe">HAR output</h3><p data-es="El archivo &lt;date&gt;_&lt;time&gt;_&lt;phone&gt;.safe.har se abre en Chrome DevTools (Network → Import) y en Charles (File → Import)." data-de="Die Datei &lt;date&gt;_&lt;time&gt;_&lt;phone&gt;.safe.har öffnet sich in Chrome DevTools (Network → Import) und Charles (File → Import).">The file &lt;date&gt;_&lt;time&gt;_&lt;phone&gt;.safe.har opens in Chrome DevTools (Network → Import) and Charles (File → Import).</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><h3 data-es="WebSocket, HTTP/2 y más" data-de="WebSocket, HTTP/2 und mehr">WebSocket, HTTP/2 and more</h3><p data-es="Graba el HTTP(S) que usa el proxy del sistema Android: REST, HTTP/2, WebSocket, WebView y la mayoría de los SDK. Las apps que ignoran el proxy del sistema (por ejemplo, muchas apps Flutter) no se graban." data-de="Nimmt HTTP(S) auf, das den Android-Systemproxy nutzt: REST, HTTP/2, WebSocket, WebView und die meisten SDKs. Apps, die den Systemproxy ignorieren (zum Beispiel viele Flutter-Apps), werden nicht aufgenommen.">Records HTTP(S) that uses the Android system proxy: REST, HTTP/2, WebSocket, WebView and most SDKs. Apps that ignore the system proxy (for example many Flutter apps) are not recorded.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></div><h3 data-es="Certificado de cliente mTLS" data-de="mTLS-Client-Zertifikat">mTLS client certificate</h3><p data-es="Para servidores que exigen mTLS puedes indicar un certificado de cliente en Ajustes. También se admite una CA de empresa para redes que inspeccionan el TLS." data-de="Für Server, die mTLS verlangen, kannst du in den Einstellungen ein Client-Zertifikat festlegen. Eine Firmen-CA für Netzwerke, die TLS prüfen, wird ebenfalls unterstützt.">For servers that require mTLS you can set a client certificate in Settings. A company CA for networks that inspect TLS is supported too.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg></div><h3 data-es="Poco uso de memoria" data-de="Wenig Speicherbedarf">Low memory design</h3><p data-es="Cada solicitud terminada se escribe en disco al instante; la ventana guarda una fila corta por solicitud." data-de="Jede fertige Anfrage geht sofort auf die Platte; das Fenster hält nur eine kurze Zeile pro Anfrage.">Each finished request goes to disk at once; the window keeps one short row per request.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3 data-es="Solo local" data-de="Nur lokal">Local only</h3><p data-es="El proxy escucha solo en 127.0.0.1. Las grabaciones se quedan en tu ordenador. La app no tiene telemetría y no envía datos propios." data-de="Der Proxy lauscht nur auf 127.0.0.1. Aufnahmen bleiben auf deinem Computer. Die App hat keine Telemetrie und sendet keine eigenen Daten.">The proxy listens on 127.0.0.1 only. Recordings stay on your computer. The app has no telemetry and sends no data of its own.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></div><h3 data-es="Teclado y menú" data-de="Tastatur und Menü">Keyboard and menu</h3><p data-es="Todas las acciones principales tienen atajos y entradas en la barra de menús." data-de="Alle wichtigen Aktionen haben Kurzbefehle und Einträge in der Menüleiste.">All main actions have shortcuts and entries in the menu bar.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></div><h3 data-es="Claro y oscuro" data-de="Hell und dunkel">Light and dark</h3><p data-es="Sistema, claro u oscuro: tú eliges en Ajustes." data-de="Wie das System, hell oder dunkel: deine Wahl in den Einstellungen.">System, light or dark: your choice in Settings.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3 data-es="8 idiomas" data-de="8 Sprachen">8 languages</h3><p data-es="La interfaz está disponible en inglés, ucraniano, polaco, checo, alemán, francés, italiano y español. Algunas traducciones aún no las han revisado hablantes nativos." data-de="Die Oberfläche gibt es auf Englisch, Ukrainisch, Polnisch, Tschechisch, Deutsch, Französisch, Italienisch und Spanisch. Manche Übersetzungen wurden noch nicht von Muttersprachlern geprüft.">The interface is available in English, Ukrainian, Polish, Czech, German, French, Italian and Spanish. Some translations are not yet reviewed by native speakers.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-es="Cómo funciona" data-de="So geht&#x27;s">How it works</p>
+      <h2 data-es="Del teléfono a un HAR enmascarado" data-de="Vom Telefon zum maskierten HAR">From the phone to a masked HAR</h2>
+    </div>
+    <div class="flow" role="img" aria-label="Flow: Phone, adb reverse, proxy (mitmdump plus add-on), masked HAR entries, the SafeHAR app." data-es-aria-label="Flujo: teléfono, adb reverse, proxy (mitmdump más add-on), entradas HAR enmascaradas, la app SafeHAR." data-de-aria-label="Ablauf: Telefon, adb reverse, Proxy (mitmdump plus Add-on), maskierte HAR-Einträge, die SafeHAR-App.">
+      <div class="node" aria-hidden="true"><strong data-es="Teléfono" data-de="Telefon">Phone</strong><span data-es="Android, USB" data-de="Android, USB">Android, USB</span></div>
+      <div class="arrow" aria-hidden="true"><b>→</b><span>adb reverse</span></div>
+      <div class="node accent" aria-hidden="true"><strong data-es="Proxy" data-de="Proxy">Proxy</strong><span>mitmdump + add-on</span></div>
+      <div class="arrow" aria-hidden="true"><b>→</b><span data-es="una fila por solicitud" data-de="eine Zeile pro Anfrage">one row per request</span></div>
+      <div class="node" aria-hidden="true"><strong data-es="Entradas HAR enmascaradas" data-de="Maskierte HAR-Einträge">Masked HAR entries</strong><span>entries.jsonl</span></div>
+      <div class="arrow" aria-hidden="true"><b>→</b><span data-es="leído por" data-de="gelesen von">read by</span></div>
+      <div class="node accent" aria-hidden="true"><strong data-es="App" data-de="App">App</strong><span data-es="lista y detalles" data-de="Liste und Details">list and details</span></div>
+      <div class="arrow" aria-hidden="true"><b>→</b><span>Stop</span></div>
+      <div class="node" aria-hidden="true"><strong>.safe.har</strong><span data-es="archivo en disco" data-de="Datei auf der Festplatte">file on disk</span></div>
+    </div>
+    <div class="two" style="margin-top:36px">
+      <ul class="plain">
+        <li data-es="La app (Kotlin, Compose Desktop) usa adb para redirigir el puerto, activar y desactivar el proxy e iniciar el watchdog en el teléfono." data-de="Die App (Kotlin, Compose Desktop) nutzt adb, um den Port umzuleiten, den Proxy ein- und auszuschalten und den Watchdog auf dem Telefon zu starten.">The app (Kotlin, Compose Desktop) uses adb to reverse the port, turn the proxy on and off, and start the watchdog on the phone.</li>
+        <li data-es="El motor es el mitmproxy oficial (mitmdump) con un add-on. Escribe una entrada HAR enmascarada por solicitud." data-de="Die Engine ist das offizielle mitmproxy (mitmdump) mit einem Add-on. Sie schreibt pro Anfrage einen maskierten HAR-Eintrag.">The engine is the official mitmproxy (mitmdump) with an add-on. It writes one masked HAR entry per request.</li>
+      </ul>
+      <ul class="plain">
+        <li data-es="La lista y los detalles leen de entries.jsonl. Al Detener se escribe el archivo .har, ordenado y por streaming." data-de="Liste und Details lesen aus entries.jsonl. Beim Stoppen wird die .har-Datei geschrieben, sortiert und gestreamt.">The list and details read from entries.jsonl. On Stop the .har file is written, sorted and streamed.</li>
+        <li data-es="Si la app muere, el motor ve que su socket se cierra y se detiene, y el watchdog del teléfono desactiva el proxy." data-de="Wenn die App stirbt, sieht die Engine ihren Socket schließen und stoppt, und der Watchdog auf dem Telefon schaltet den Proxy ab.">If the app dies, the engine sees its socket close and stops, and the phone watchdog turns the proxy off.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TOUR -->
+<section id="tour">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-es="Recorrido" data-de="Funktionsrundgang">Feature tour</p>
+      <h2 data-es="La app en acción" data-de="Die App in Aktion">The app in action</h2>
+      <p class="lead" data-es="Una grabación de demostración de una API de tienda inventada (api.example.test). Haz clic en una captura para verla a tamaño completo." data-de="Eine Demo-Aufnahme einer erfundenen Shop-API (api.example.test). Klicke auf einen Screenshot, um ihn in voller Größe zu öffnen.">A demo recording of a made-up shop API (api.example.test). Click a screenshot to open it at full size.</p>
+    </div>
+    <div class="tour">
+      <figure class="shot">
+        <a href="img/screens/01-welcome-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/01-welcome-dark.png">
+          <img src="img/screens/01-welcome-light.png" width="1600" height="1025" loading="lazy" alt="SafeHAR welcome screen with a phone detected over USB and the Record button ready.">
+        </picture></a>
+        <figcaption data-es="Primera pantalla: el teléfono se detecta por USB y la app está lista para grabar." data-de="Erster Bildschirm: Das Telefon wird per USB gefunden und die App ist bereit zur Aufnahme.">First screen: the phone is found over USB and the app is ready to record.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/03-recording-response-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/03-recording-response-dark.png">
+          <img src="img/screens/03-recording-response-light.png" width="1600" height="1025" loading="lazy" alt="Live request list during recording with a JSON response in the details pane, shown with syntax colours.">
+        </picture></a>
+        <figcaption data-es="La lista en vivo durante la grabación, con una respuesta JSON mostrada con colores de sintaxis." data-de="Die Live-Liste während der Aufnahme, mit einer JSON-Antwort in Syntaxfarben.">The live list while recording, with a JSON response shown in syntax colours.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/04-masked-login-request-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/04-masked-login-request-dark.png">
+          <img src="img/screens/04-masked-login-request-light.png" width="1600" height="1025" loading="lazy" alt="Login request to api.example.test with password, email, Authorization and device id replaced by [REDACTED].">
+        </picture></a>
+        <figcaption data-es="Una solicitud de inicio de sesión: la contraseña, el correo, Authorization y el id del dispositivo quedan ocultos como [REDACTED] en el archivo guardado." data-de="Eine Login-Anfrage: Passwort, E-Mail, Authorization und Geräte-ID sind in der gesicherten Datei als [REDACTED] verborgen.">A login request: the password, email, Authorization and device id are hidden as [REDACTED] in the saved file.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/05-masked-login-response-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/05-masked-login-response-dark.png">
+          <img src="img/screens/05-masked-login-response-light.png" width="1600" height="1025" loading="lazy" alt="Login response from api.example.test with the token and email masked and the other fields intact.">
+        </picture></a>
+        <figcaption data-es="Una respuesta de inicio de sesión: el token y el correo se enmascaran, y los datos útiles se conservan." data-de="Eine Login-Antwort: Token und E-Mail sind maskiert, die nützlichen Daten bleiben.">A login response: the token and email are masked, while the useful data stays.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/07-websocket-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/07-websocket-dark.png">
+          <img src="img/screens/07-websocket-light.png" width="1600" height="1025" loading="lazy" alt="WebSocket connection with sent and received messages listed live.">
+        </picture></a>
+        <figcaption data-es="Mensajes WebSocket, enviados y recibidos, mostrados según ocurren." data-de="WebSocket-Nachrichten, gesendet und empfangen, so wie sie passieren.">WebSocket messages, sent and received, shown as they happen.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/08-timing-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/08-timing-dark.png">
+          <img src="img/screens/08-timing-light.png" width="1600" height="1025" loading="lazy" alt="Timing chart of a request split into waiting, connect, TLS, send, server and receive.">
+        </picture></a>
+        <figcaption data-es="Un gráfico de tiempos de cada solicitud: espera, conexión, TLS, envío, servidor y recepción." data-de="Ein Zeitdiagramm für jede Anfrage: Warten, Verbinden, TLS, Senden, Server und Empfangen.">A timing chart for each request: waiting, connect, TLS, send, server and receive.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/09-filter-errors-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/09-filter-errors-dark.png">
+          <img src="img/screens/09-filter-errors-light.png" width="1600" height="1025" loading="lazy" alt="Request list filtered by status to show only failed requests.">
+        </picture></a>
+        <figcaption data-es="Filtra por estado, aquí mostrando solo las solicitudes fallidas." data-de="Nach Status filtern, hier nur die fehlgeschlagenen Anfragen.">Filter by status, here showing only the failed requests.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/10-search-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/10-search-dark.png">
+          <img src="img/screens/10-search-light.png" width="1600" height="1025" loading="lazy" alt="Request list narrowed by the search box, matching URL, method or status.">
+        </picture></a>
+        <figcaption data-es="Busca por URL, método o estado." data-de="Suche nach URL, Methode oder Status.">Search by URL, method or status.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/12-notices-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/12-notices-dark.png">
+          <img src="img/screens/12-notices-light.png" width="1600" height="1025" loading="lazy" alt="Notices panel with a certificate tip, hosts that do not trust the proxy and server TLS errors with the suggested fix.">
+        </picture></a>
+        <figcaption data-es="Avisos claros: un consejo sobre el certificado, hosts que no confían en el proxy y errores TLS del servidor con la solución." data-de="Klare Hinweise: ein Zertifikat-Tipp, Hosts, die dem Proxy nicht vertrauen, und TLS-Fehler des Servers mit der Lösung.">Clear notices: a certificate tip, hosts that do not trust the proxy, and server TLS errors with the fix.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/13-unmasked-recording-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/13-unmasked-recording-dark.png">
+          <img src="img/screens/13-unmasked-recording-light.png" width="1600" height="1025" loading="lazy" alt="Recording with masking turned off, showing the orange Private data visible label.">
+        </picture></a>
+        <figcaption data-es="Enmascarado desactivado para una grabación: una etiqueta naranja &quot;Datos privados visibles&quot;, un archivo llamado .UNMASKED.har, y el enmascarado se vuelve a activar solo." data-de="Maskierung für eine Aufnahme ausgeschaltet: ein oranges Label „Private Daten sichtbar“, eine Datei namens .UNMASKED.har, und die Maskierung schaltet sich von selbst wieder ein.">Masking turned off for one recording: an orange &quot;Private data visible&quot; label, a file named .UNMASKED.har, and masking turns on again by itself.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/14-saved-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/14-saved-dark.png">
+          <img src="img/screens/14-saved-light.png" width="1600" height="1025" loading="lazy" alt="Saved HAR file confirmation with a Show file button and a toast message.">
+        </picture></a>
+        <figcaption data-es="El archivo .har guardado, con un botón Mostrar archivo y un aviso emergente." data-de="Die gesicherte .har-Datei, mit einem Button „Datei zeigen“ und einem Toast.">The saved .har file, with a Show file button and a toast.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/15-copied-curl-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/15-copied-curl-dark.png">
+          <img src="img/screens/15-copied-curl-light.png" width="1600" height="1025" loading="lazy" alt="Request details after Copy as cURL, with the message cURL command copied at the bottom.">
+        </picture></a>
+        <figcaption data-es="Copia una solicitud como cURL; también se pueden copiar la URL y el cuerpo." data-de="Eine Anfrage als cURL kopieren; URL und Body lassen sich auch kopieren.">Copy a request as cURL; the URL and body can be copied too.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/16-after-crash-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/16-after-crash-dark.png">
+          <img src="img/screens/16-after-crash-light.png" width="1600" height="1025" loading="lazy" alt="Recovery screen after a crash, showing the phone proxy turned off and the recorded requests restored.">
+        </picture></a>
+        <figcaption data-es="Tras un fallo: el proxy del teléfono se desactivó y las solicitudes se recuperaron." data-de="Nach einem Absturz: Der Telefon-Proxy wurde abgeschaltet und die Anfragen wurden wiederhergestellt.">After a crash: the phone proxy was turned off and the requests were recovered.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/17-settings-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/17-settings-dark.png">
+          <img src="img/screens/17-settings-light.png" width="1600" height="1025" loading="lazy" alt="Settings window with theme, language, text size, folder, port, body limit, pass-through hosts, mTLS client certificate and company CA options.">
+        </picture></a>
+        <figcaption data-es="Ajustes: tema, 8 idiomas, tamaño del texto, carpeta, puerto, límite de cuerpo, hosts que dejar pasar, certificado de cliente mTLS y CA de empresa." data-de="Einstellungen: Darstellung, 8 Sprachen, Textgröße, Ordner, Port, Body-Limit, durchgeleitete Hosts, mTLS-Client-Zertifikat und Firmen-CA.">Settings: theme, 8 languages, text size, folder, port, body limit, pass-through hosts, mTLS client certificate and company CA.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/18-certificate-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/18-certificate-dark.png">
+          <img src="img/screens/18-certificate-light.png" width="1600" height="1025" loading="lazy" alt="Certificate dialog with a button to copy the proxy certificate to the phone.">
+        </picture></a>
+        <figcaption data-es="El diálogo del certificado: copia el certificado del proxy al teléfono con un clic." data-de="Der Zertifikatsdialog: das Proxy-Zertifikat mit einem Klick auf das Telefon kopieren.">The certificate dialog: copy the proxy certificate to the phone in one click.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="img/screens/19-no-phone-light.png" target="_blank" rel="noopener"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/screens/19-no-phone-dark.png">
+          <img src="img/screens/19-no-phone-light.png" width="1600" height="1025" loading="lazy" alt="Main window with no phone connected and a message explaining what to do.">
+        </picture></a>
+        <figcaption data-es="Sin teléfono conectado: la app te dice qué hacer." data-de="Kein Telefon verbunden: Die App sagt dir, was zu tun ist.">No phone connected: the app says what to do.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-es="Instalar" data-de="Installation">Install</p>
+      <h2 data-es="Instalar en macOS" data-de="Installation auf macOS">Install on macOS</h2>
+      <p class="lead" data-es="El instalador &quot;SafeHAR-0.2.1-macos-arm64.dmg&quot; (macOS, Apple silicon, unos 125 MB) incluye su propio runtime de Java y la compilación oficial de mitmproxy 12.3.1. Aparte de eso, solo necesitas adb (Android platform-tools). Descárgalo de la página Releases del proyecto en GitHub. Los instaladores para Windows, Mac Intel y Linux están en la misma página." data-de="Der Installer „SafeHAR-0.2.1-macos-arm64.dmg“ (macOS, Apple Silicon, etwa 125 MB) bringt eine eigene Java-Laufzeit und den offiziellen mitmproxy-12.3.1-Build mit. Außerdem brauchst du nur adb (Android platform-tools). Lade ihn von der Releases-Seite des Projekts auf GitHub. Die Installer für Windows, Intel-Mac und Linux liegen auf derselben Seite.">The installer "SafeHAR-0.2.1-macos-arm64.dmg" (macOS, Apple silicon, about 125 MB) includes its own Java runtime and the official mitmproxy 12.3.1 build. Besides that you only need adb (Android platform-tools). Download it from the project's GitHub Releases page. The Windows, Intel Mac and Linux installers are on the same page.</p>
+    </div>
+    <div class="two">
+      <ol class="steps">
+        <li><strong data-es="Abre el .dmg" data-de="Die .dmg öffnen">Open the .dmg</strong><p data-es="Abre el .dmg y arrastra la app al acceso directo de Aplicaciones." data-de="Öffne die .dmg und ziehe die App auf die Verknüpfung Applications.">Open the .dmg and drag the app onto the Applications shortcut.</p></li>
+        <li><strong data-es="Primer inicio: Gatekeeper" data-de="Erster Start: Gatekeeper">First launch: Gatekeeper</strong><p data-es="La app tiene firma ad-hoc, no está firmada con un Apple Developer ID ni notarizada. La primera vez, haz clic derecho en la app → Abrir → Abrir. En macOS 15 o posterior, si no aparece Abrir: intenta abrir la app una vez, luego Ajustes del Sistema → Privacidad y seguridad → Abrir de todas formas. O ejecuta el comando de la derecha." data-de="Die App ist ad-hoc signiert, nicht mit einer Apple Developer ID signiert und nicht notarisiert. Beim ersten Mal: Rechtsklick auf die App → Öffnen → Öffnen. Bietet macOS 15 oder neuer „Öffnen“ nicht an: die App einmal zu öffnen versuchen, dann Systemeinstellungen → Datenschutz &amp; Sicherheit → Dennoch öffnen. Oder führe den Befehl rechts aus.">The app is ad-hoc signed, not signed with an Apple Developer ID and not notarized. The first time, right-click the app → Open → Open. On macOS 15 or later, if that does not offer Open: try to open the app once, then System Settings → Privacy & Security → Open Anyway. Or run the command on the right.</p></li>
+        <li><strong data-es="Comprobar sin teléfono (opcional)" data-de="Ohne Telefon prüfen (optional)">Check without a phone (optional)</strong><p data-es="El comando de autotest imprime OK y termina con código 0." data-de="Der Self-Test-Befehl gibt OK aus und endet mit Code 0.">The self-test command prints OK and exits with code 0.</p></li>
+      </ol>
+      <div>
+        <div class="code"><div class="label" data-es="Quitar la cuarentena (alternativa al clic derecho)" data-de="Quarantäne entfernen (Alternative zum Rechtsklick)">Remove quarantine (alternative to right-click)</div>
+<pre><code>xattr -dr com.apple.quarantine "/Applications/SafeHAR.app"</code></pre><button type="button" class="copy" data-es="Copiar" data-de="Kopieren">Copy</button></div>
+        <div class="code"><div class="label" data-es="Autotest" data-de="Self-Test">Self-test</div>
+<pre><code>"/Applications/SafeHAR.app/Contents/MacOS/SafeHAR" --self-test</code></pre><button type="button" class="copy" data-es="Copiar" data-de="Kopieren">Copy</button></div>
+        <p class="small" data-es="Requisitos: macOS en Apple silicon (probado en macOS 26); adb de Android platform-tools (brew install android-platform-tools o developer.android.com/tools/releases/platform-tools); Android 7 o posterior (probado en un teléfono Android 17 y un emulador Android 16)." data-de="Voraussetzungen: macOS auf Apple Silicon (getestet mit macOS 26); adb aus den Android platform-tools (brew install android-platform-tools oder developer.android.com/tools/releases/platform-tools); Android 7 oder neuer (getestet mit einem Android-17-Telefon und einem Android-16-Emulator).">Requirements: macOS on Apple silicon (tested on macOS 26); adb from Android platform-tools (brew install android-platform-tools or developer.android.com/tools/releases/platform-tools); Android 7 or later (tested on an Android 17 phone and an Android 16 emulator).</p>
+        <p class="small" data-es="Windows x64, Mac Intel y Linux x64: instaladores compilados y autoprobados por la CI (la app arranca y mitmproxy escribe un HAR enmascarado). Todavía no probados con un teléfono real." data-de="Windows x64, Intel-Mac und Linux x64: Installer von der CI gebaut und selbst getestet (die App startet, mitmproxy schreibt eine maskierte HAR). Noch nicht mit einem echten Telefon getestet.">Windows x64, Intel Mac and Linux x64: installers built and self-tested by CI (the app starts, and mitmproxy writes a masked HAR). Not yet tested with a real phone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE -->
+<section id="use" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-es="Uso" data-de="Nutzung">Use</p>
+      <h2 data-es="Cuatro pasos hasta tu primera grabación" data-de="Vier Schritte zur ersten Aufnahme">Four steps to your first recording</h2>
+    </div>
+    <div class="two">
+      <ol class="steps">
+        <li><strong data-es="Conecta el teléfono" data-de="Telefon verbinden">Connect the phone</strong><p data-es="Conéctalo por USB y permite la depuración USB." data-de="Per USB anschließen und USB-Debugging erlauben.">Connect it by USB and allow USB debugging.</p></li>
+        <li><strong data-es="Instala el certificado (la primera vez)" data-de="Zertifikat installieren (beim ersten Mal)">Install the certificate (first time)</strong><p data-es="Mira los pasos a la derecha. Solo teléfonos de prueba." data-de="Siehe die Schritte rechts. Nur Testtelefone.">See the steps on the right. Test phones only.</p></li>
+        <li><strong data-es="Graba" data-de="Aufnehmen">Record</strong><p data-es="Elige el teléfono, pulsa Grabar y usa la app." data-de="Telefon wählen, auf Aufnehmen drücken und die App nutzen.">Pick the phone, press Record and use the app.</p></li>
+        <li><strong data-es="Detén y guarda" data-de="Stoppen und sichern">Stop and save</strong><p data-es="Pulsa Detener y guardar. Mostrar archivo abre la carpeta." data-de="Auf Stoppen und sichern drücken. Datei zeigen öffnet den Ordner.">Press Stop and save. Show file opens the folder.</p></li>
+      </ol>
+      <div class="card">
+        <h3 data-es="Certificado en el teléfono" data-de="Zertifikat auf dem Telefon">Certificate on the phone</h3>
+        <ol class="plain" style="color:var(--muted)">
+          <li data-es="En SafeHAR pulsa el botón de la llave → Copiar al teléfono. El certificado se crea automáticamente; no necesitas grabar antes." data-de="In SafeHAR auf das Schlüssel-Symbol → Auf Telefon kopieren drücken. Das Zertifikat wird automatisch erstellt; du musst nicht erst aufnehmen.">In SafeHAR press the key button → Copy to phone. The certificate is created automatically; you do not need to record first.</li>
+          <li data-es="En el teléfono: Ajustes → Seguridad → Más ajustes de seguridad → Cifrado y credenciales → Instalar un certificado → Certificado de CA. Los nombres de los menús cambian según el fabricante." data-de="Auf dem Telefon: Einstellungen → Sicherheit → Weitere Sicherheitseinstellungen → Verschlüsselung &amp; Anmeldedaten → Zertifikat installieren → CA-Zertifikat. Menünamen unterscheiden sich je nach Hersteller.">On the phone: Settings → Security → More security settings → Encryption &amp; credentials → Install a certificate → CA certificate. Menu names differ between phone makers.</li>
+          <li data-es="Desde Android 7, tu app confía en un certificado instalado por el usuario solo si su network security config lo permite (normalmente un build de depuración con &lt;debug-overrides&gt;). Los builds de lanzamiento y la mayoría de las demás apps no lo harán, y no pasa nada." data-de="Seit Android 7 vertraut deine App einem vom Nutzer installierten Zertifikat nur, wenn ihre Network Security Config es erlaubt (meist ein Debug-Build mit &lt;debug-overrides&gt;). Release-Builds und die meisten anderen Apps tun das nicht, und das ist in Ordnung.">Since Android 7, your app trusts a user-installed certificate only if its network security config allows it (usually a debug build with &lt;debug-overrides&gt;). Release builds and most other apps will not, and that is fine.</li>
+        </ol>
+        <p class="small" data-es="Ajustes: apariencia, carpeta de grabaciones, puerto del proxy (8090; si está ocupado se usa el siguiente libre), certificado de cliente mTLS, CA de empresa, hosts que dejar pasar, cuerpo máx. que conservar, rutas de adb y mitmdump." data-de="Einstellungen: Darstellung, Ordner für Aufnahmen, Proxy-Port (8090; ist er belegt, wird der nächste freie genutzt), mTLS-Client-Zertifikat, Firmen-CA, Hosts durchleiten, größter Body, adb- und mitmdump-Pfade.">Settings: appearance, recordings folder, proxy port (8090; the next free port is used if busy), mTLS client certificate, company CA, hosts to pass through, largest body to keep, adb and mitmdump paths.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px" data-es="Atajos de teclado" data-de="Tastenkürzel">Keyboard shortcuts</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th scope="col" data-es="Acción" data-de="Aktion">Action</th><th scope="col">macOS</th><th scope="col" data-es="Windows / Linux" data-de="Windows / Linux">Windows / Linux</th></tr></thead>
+        <tbody>
+          <tr><td data-es="Grabar o detener" data-de="Aufnahme starten oder stoppen">Record or stop</td><td><kbd>⌘R</kbd></td><td><kbd>Ctrl+R</kbd></td></tr>
+          <tr><td data-es="Filtrar" data-de="Filter">Filter</td><td><kbd>⌘F</kbd></td><td><kbd>Ctrl+F</kbd></td></tr>
+          <tr><td data-es="Borrar el filtro" data-de="Filter löschen">Clear the filter</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+          <tr><td data-es="Moverse por las solicitudes" data-de="Durch Anfragen gehen">Move through requests</td><td><kbd>↑</kbd> <kbd>↓</kbd></td><td><kbd>↑</kbd> <kbd>↓</kbd></td></tr>
+          <tr><td data-es="Borrar la lista" data-de="Liste leeren">Clear the list</td><td><kbd>⌘K</kbd></td><td><kbd>Ctrl+K</kbd></td></tr>
+          <tr><td data-es="Ajustes" data-de="Einstellungen">Settings</td><td><kbd>⌘,</kbd></td><td><kbd>Ctrl+,</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" data-es="Los mismos comandos están en la barra de menús." data-de="Dieselben Befehle stehen in der Menüleiste.">The same commands are in the menu bar.</p>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-es="Privacidad y seguridad" data-de="Datenschutz und Sicherheit">Privacy and safety</p>
+      <h2 data-es="Tus datos se quedan contigo" data-de="Deine Daten bleiben bei dir">Your data stays with you</h2>
+    </div>
+    <div class="grid">
+      <article class="card"><h3 data-es="Solo local" data-de="Nur lokal">Local only</h3><p data-es="El proxy escucha solo en 127.0.0.1. Las grabaciones se quedan en tu ordenador. La app no tiene telemetría y no envía datos propios. El tráfico del teléfono sigue yendo a sus servidores reales." data-de="Der Proxy lauscht nur auf 127.0.0.1. Aufnahmen bleiben auf deinem Computer. Die App hat keine Telemetrie und sendet keine eigenen Daten. Der Traffic des Telefons geht weiterhin an die echten Server.">The proxy listens on 127.0.0.1 only. Recordings stay on your computer. The app has no telemetry and sends no data of its own. Phone traffic still goes to its real servers.</p></article>
+      <article class="card"><h3 data-es="Enmascarado antes de escribir el archivo" data-de="Maskiert, bevor die Datei geschrieben wird">Masked before the file is written</h3><p data-es="Los campos sensibles se ocultan por defecto. En los archivos enmascarados, los cuerpos binarios y los archivos subidos se sustituyen por una nota con el tamaño. Los cuerpos de más de 2 MB (por defecto, se cambia en Ajustes) se omiten, con una nota de su tamaño." data-de="Sensible Felder sind standardmäßig verborgen. In maskierten Dateien werden binäre Bodys und hochgeladene Dateien durch einen Größenhinweis ersetzt. Bodys über 2 MB (Standard, in den Einstellungen änderbar) werden weggelassen, mit Hinweis auf ihre Größe.">Sensitive fields are hidden by default. In masked files, binary bodies and uploaded files are replaced by a size note. Bodies over 2 MB (default, change in Settings) are left out, with a note of their size.</p></article>
+      <article class="card"><h3 data-es="El proxy nunca se queda" data-de="Der Proxy bleibt nie">The proxy never stays</h3><p data-es="Se desactiva al Detener, al cerrar, tras un fallo y con el cable desconectado. Lo que quede tras un fallo se deshace en el siguiente inicio." data-de="Wird bei Stoppen, Beenden, Absturz und gezogenem Kabel abgeschaltet. Ein Überbleibsel nach einem Absturz wird beim nächsten Start zurückgenommen.">Turned off on Stop, quit, crash and a pulled cable. A leftover after a crash is undone at the next start.</p></article>
+      <article class="card"><h3 data-es="Solo teléfonos de prueba" data-de="Nur Testtelefone">Test phones only</h3><p data-es="Instalas un certificado de confianza en el teléfono, así que hazlo solo en dispositivos de prueba." data-de="Du installierst ein vertrauenswürdiges Zertifikat auf dem Telefon, also tu das nur auf Testgeräten.">You install a trusted certificate on the phone, so do it on test devices only.</p></article>
+    </div>
+    <div class="note"><p><strong data-es="El enmascarado no es una garantía." data-de="Maskierung ist keine Garantie.">Masking is not a guarantee.</strong> <span data-es="Un campo con un nombre poco habitual puede colarse, por ejemplo un número de teléfono bajo una clave como value. Revisa el archivo antes de compartirlo." data-de="Ein Feld mit ungewöhnlichem Namen kann durchrutschen, zum Beispiel eine Telefonnummer unter einem Schlüssel wie value. Sieh dir die Datei an, bevor du sie teilst.">A field with an unusual name can slip through, for example a phone number under a key such as value. Look at the file before you share it.</span></p></div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="compare" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-es="Comparación" data-de="Vergleich">Comparison</p>
+      <h2 data-es="Dónde encaja SafeHAR" data-de="Wo SafeHAR passt">Where SafeHAR fits</h2>
+      <p class="lead" data-es="Comparamos solo por funciones. SafeHAR está enfocado: graba, no reescribe ni interrumpe." data-de="Wir vergleichen nur nach Funktionen. SafeHAR ist fokussiert: Er nimmt auf, er schreibt nicht um und bricht nichts ab.">We compare by features only. SafeHAR is focused: it records, it does not rewrite or break.</p>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th scope="col" data-es="Herramienta" data-de="Tool">Tool</th><th scope="col" data-es="Coste (comprobado en nov. de 2026)" data-de="Kosten (geprüft Nov. 2026)">Cost (checked Nov 2026)</th><th scope="col" data-es="Configuración y notas" data-de="Einrichtung und Hinweise">Setup and notes</th></tr></thead>
+        <tbody>
+          <tr class="me"><th scope="row">SafeHAR</th><td data-es="Gratis" data-de="Kostenlos">Free</td><td data-es="Grabación con un clic, proxy desactivado automáticamente, enmascarado por defecto, salida HAR. Solo grabación." data-de="Aufnahme mit einem Klick, Proxy wird automatisch abgeschaltet, standardmäßig maskiert, HAR-Ausgabe. Nur Aufnahme.">One-click recording, proxy turned off automatically, masking by default, HAR output. Recording only.</td></tr>
+          <tr><th scope="row">Charles</th><td data-es="De pago" data-de="Bezahlt">Paid</td><td data-es="Madura, con muchas funciones, configuración manual." data-de="Ausgereift, viele Funktionen, manuelle Einrichtung.">Mature, many features, manual setup.</td></tr>
+          <tr><th scope="row">Proxyman</th><td data-es="Nivel gratuito; licencia de pago" data-de="Kostenlose Stufe; bezahlte Lizenz">Free tier; paid licence</td><td data-es="Madura; configuración de Android en el teléfono." data-de="Ausgereift; Android-Einrichtung auf dem Telefon.">Mature; Android setup on the phone.</td></tr>
+          <tr><th scope="row">mitmproxy</th><td data-es="Gratis" data-de="Kostenlos">Free</td><td data-es="Se configura a mano." data-de="Von Hand einzurichten.">Set up by hand.</td></tr>
+          <tr><th scope="row">HTTP Toolkit</th><td data-es="Tiene nivel gratuito" data-de="Hat eine kostenlose Stufe">Has a free tier</td><td data-es="Exportación HAR en su nivel de pago." data-de="HAR-Export in der bezahlten Stufe.">HAR export in its paid tier.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:10px" data-es="Información sobre otras herramientas a noviembre de 2026." data-de="Angaben zu anderen Tools mit Stand November 2026.">Information about other tools as of November 2026.</p>
+  </div>
+</section>
+
+<!-- LIMITS -->
+<section id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-es="Límites" data-de="Grenzen">Limits</p>
+      <h2 data-es="Aún no hecho (0.2.1)" data-de="Noch nicht fertig (0.2.1)">Not done yet (0.2.1)</h2>
+      <p class="lead" data-es="Una lista sincera de lo que no está listo." data-de="Eine ehrliche Liste dessen, was noch nicht fertig ist.">An honest list of what is not ready.</p>
+    </div>
+    <ul class="plain">
+      <li data-es="La app tiene firma ad-hoc, no está firmada con un Apple Developer ID ni notarizada." data-de="Die App ist ad-hoc signiert, nicht mit einer Apple Developer ID signiert und nicht notarisiert.">The app is ad-hoc signed, not signed with an Apple Developer ID and not notarized.</li>
+      <li data-es="Windows x64, Mac Intel y Linux x64: instaladores compilados y autoprobados por la CI (la app arranca y mitmproxy escribe un HAR enmascarado). Todavía no probados con un teléfono real." data-de="Windows x64, Intel-Mac und Linux x64: Installer von der CI gebaut und selbst getestet (die App startet, mitmproxy schreibt eine maskierte HAR). Noch nicht mit einem echten Telefon getestet.">Windows x64, Intel Mac and Linux x64: installers built and self-tested by CI (the app starts, and mitmproxy writes a masked HAR). Not yet tested with a real phone.</li>
+      <li data-es="Sin &quot;abrir un archivo HAR&quot; y sin mocks (ambos previstos)." data-de="Kein „HAR-Datei öffnen“ und keine Mocks (beides geplant).">No "open a HAR file" and no mocks (both planned).</li>
+      <li data-es="Algunas traducciones de la interfaz aún no las han revisado hablantes nativos." data-de="Manche Oberflächen-Übersetzungen wurden noch nicht von Muttersprachlern geprüft.">Some interface translations are not yet reviewed by native speakers.</li>
+      <li data-es="Las apps que ignoran el proxy del sistema (por ejemplo, muchas apps Flutter) no se graban." data-de="Apps, die den Systemproxy ignorieren (zum Beispiel viele Flutter-Apps), werden nicht aufgenommen.">Apps that ignore the system proxy (for example many Flutter apps) are not recorded.</li>
+      <li data-es="Los hosts que no confían en el certificado del proxy (servicios de Google, builds de lanzamiento) se dejan pasar sin tocar y se listan en un solo aviso." data-de="Hosts, die dem Proxy-Zertifikat nicht vertrauen (Google-Dienste, Release-Builds), werden unberührt durchgeleitet und in einem Hinweis aufgelistet.">Hosts that do not trust the proxy certificate (Google services, release builds) are passed through untouched and listed in one notice.</li>
+      <li data-es="No se midió el uso de memoria, así que no hay cifras." data-de="Der Speicherverbrauch wurde nicht gemessen, also gibt es keine Zahlen.">Memory use was not measured, so there are no numbers.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap" style="max-width:820px">
+    <div class="sec-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 data-es="Preguntas frecuentes" data-de="Häufige Fragen">Frequently asked questions</h2>
+    </div>
+    <details><summary><span data-es="¿Funciona con builds de lanzamiento?" data-de="Funktioniert es mit Release-Builds?">Does it work with release builds?</span></summary><div class="ans"><p data-es="Solo en parte. Desde Android 7, una app confía en un certificado instalado por el usuario solo si su network security config lo permite (normalmente un build de depuración con &lt;debug-overrides&gt;). Los builds de lanzamiento y la mayoría de las demás apps no lo harán, y no pasa nada: sus hosts se dejan pasar sin tocar y se listan en un solo aviso." data-de="Nur teilweise. Seit Android 7 vertraut eine App einem vom Nutzer installierten Zertifikat nur, wenn ihre Network Security Config es erlaubt (meist ein Debug-Build mit &lt;debug-overrides&gt;). Release-Builds und die meisten anderen Apps tun das nicht, und das ist in Ordnung: Ihre Hosts werden unberührt durchgeleitet und in einem Hinweis aufgelistet.">Only partly. Since Android 7, an app trusts a user-installed certificate only if its network security config allows it (usually a debug build with &lt;debug-overrides&gt;). Release builds and most other apps will not, and that is fine: their hosts are passed through untouched and listed in one notice.</p></div></details>
+    <details><summary><span data-es="¿Por qué un certificado?" data-de="Wozu ein Zertifikat?">Why a certificate?</span></summary><div class="ans"><p data-es="Para leer el tráfico HTTPS, el proxy lo descifra con su propio certificado, en el que el teléfono debe confiar. Por eso lo instalas en el teléfono (solo un teléfono de prueba)." data-de="Um HTTPS-Traffic zu lesen, entschlüsselt der Proxy ihn mit einem eigenen Zertifikat, dem das Telefon vertrauen muss. Deshalb installierst du es auf dem Telefon (nur ein Testtelefon).">To read HTTPS traffic, the proxy decrypts it with its own certificate that the phone must trust. That is why you install it on the phone (a test phone only).</p></div></details>
+    <details><summary><span data-es="¿Qué pasa si la app falla?" data-de="Was, wenn die App abstürzt?">What if the app crashes?</span></summary><div class="ans"><p data-es="Nada grave. El motor ve que el socket se cierra y se detiene, y el watchdog del teléfono desactiva el proxy (probado con kill -9). Lo que quede tras un fallo también se deshace en el siguiente inicio." data-de="Nichts Schlimmes. Die Engine sieht den Socket schließen und stoppt, und der Watchdog auf dem Telefon schaltet den Proxy ab (getestet mit kill -9). Ein Überbleibsel nach einem Absturz wird auch beim nächsten Start zurückgenommen.">Nothing bad. The engine sees the socket close and stops, and the watchdog on the phone turns the proxy off (tested with kill -9). A leftover from a crash is also undone at the next start.</p></div></details>
+    <details><summary><span data-es="¿Puedo grabar iOS o una app de escritorio?" data-de="Kann ich iOS oder eine Desktop-App aufnehmen?">Can I record iOS or a desktop app?</span></summary><div class="ans"><p data-es="No automáticamente. A mano puedes apuntar un cliente de este ordenador a 127.0.0.1:puerto (8090 por defecto). Un teléfono por Wi-Fi, como un iPhone, no puede alcanzarlo: el proxy escucha solo en 127.0.0.1." data-de="Nicht automatisch. Von Hand kannst du einen Client auf diesem Computer auf 127.0.0.1:port richten (standardmäßig 8090). Ein Telefon im WLAN, etwa ein iPhone, kommt nicht heran: Der Proxy lauscht nur auf 127.0.0.1.">Not automatically. By hand you can point a client on this computer at 127.0.0.1:port (8090 by default). A phone on Wi-Fi, such as an iPhone, cannot reach it: the proxy listens on 127.0.0.1 only.</p></div></details>
+    <details><summary><span data-es="¿Es el enmascarado una garantía?" data-de="Ist Maskierung eine Garantie?">Is masking a guarantee?</span></summary><div class="ans"><p data-es="No. Es una red de seguridad. Un campo con un nombre poco habitual puede colarse, así que revisa el archivo antes de compartirlo." data-de="Nein. Sie ist ein Sicherheitsnetz. Ein Feld mit ungewöhnlichem Namen kann durchrutschen, also prüfe die Datei, bevor du sie teilst.">No. It is a safety net. A field with an unusual name can slip through, so check the file before you share it.</p></div></details>
+    <details><summary><span data-es="¿Windows, Linux y Mac Intel?" data-de="Windows, Linux und Intel-Mac?">Windows, Linux and Intel Mac?</span></summary><div class="ans"><p data-es="Windows x64, Mac Intel y Linux x64: instaladores compilados y autoprobados por la CI (la app arranca y mitmproxy escribe un HAR enmascarado). Todavía no probados con un teléfono real." data-de="Windows x64, Intel-Mac und Linux x64: Installer von der CI gebaut und selbst getestet (die App startet, mitmproxy schreibt eine maskierte HAR). Noch nicht mit einem echten Telefon getestet.">Windows x64, Intel Mac and Linux x64: installers built and self-tested by CI (the app starts, and mitmproxy writes a masked HAR). Not yet tested with a real phone.</p></div></details>
+    <details><summary><span data-es="¿Cómo desinstalo SafeHAR?" data-de="Wie deinstalliere ich SafeHAR?">How do I uninstall SafeHAR?</span></summary><div class="ans"><p data-es="Elimina la app. Elimina ~/Library/Application Support/SafeHAR (ajustes, la clave de la CA del proxy, el mitmproxy descomprimido). Opcionalmente elimina ~/SafeHAR Recordings. En el teléfono, quita el certificado (Credenciales de usuario). Cualquiera con la clave de la CA puede leer el tráfico HTTPS del teléfono, así que quita el certificado cuando dejes de probar." data-de="Lösche die App. Lösche ~/Library/Application Support/SafeHAR (Einstellungen, den CA-Schlüssel des Proxys, das entpackte mitmproxy). Optional lösche ~/SafeHAR Recordings. Entferne auf dem Telefon das Zertifikat (Nutzer-Anmeldedaten). Wer den CA-Schlüssel hat, kann den HTTPS-Traffic des Telefons lesen, also entferne das Zertifikat, wenn du mit dem Testen fertig bist.">Delete the app. Delete ~/Library/Application Support/SafeHAR (settings, the proxy CA key, the unpacked mitmproxy). Optionally delete ~/SafeHAR Recordings. On the phone, remove the certificate (User credentials). Anyone with the CA key can read the phone's HTTPS traffic, so remove the certificate when you stop testing.</p></div></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <strong>SafeHAR</strong> · <span data-es="versión" data-de="Version">version</span> 0.2.1<br>
+      © 2026 Roman Tsisyk · <span data-es="Licencia Apache 2.0 con la Commons Clause: uso y cambios gratis, también en empresas; prohibido venderla." data-de="Apache-Lizenz 2.0 mit der Commons Clause: Nutzung und Änderung kostenlos, auch in Firmen; Verkauf nicht erlaubt.">License: Apache 2.0 with the Commons Clause. Free to use and change, also in companies; not for sale.</span>
+    </div>
+    <div>
+      <span data-es="Motor: mitmproxy. mitmproxy tiene licencia MIT." data-de="Engine: mitmproxy. mitmproxy steht unter der MIT-Lizenz.">Engine: mitmproxy. mitmproxy is MIT-licensed.</span><br>
+      <a href="#install" data-es="Descargar para macOS" data-de="Für macOS laden">Get it for macOS</a> · <a href="docs/index.html" data-es="Documentación" data-de="Dokumentation">Documentation</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // English is the text in the page; every other language is in data-<code> attributes (data-es, data-de).
+  var KEY="tr-lang",cur="en",LANGS=["en","es","de"];
+  var TITLES={
+    en:"SafeHAR: record Android traffic as a safe HAR file",
+    es:"SafeHAR: graba el tráfico de Android en un HAR seguro",
+    de:"SafeHAR: Android-Traffic als sichere HAR-Datei aufzeichnen"
+  };
+  var COPIED={en:"Copied",es:"Copiado",de:"Kopiert"};
+  var PRESS={en:"Press ⌘C",es:"Pulsa ⌘C",de:"Drücke ⌘C"};
+  var attrs=["alt","aria-label"];
+  function tr(el,l){return l==="en"?el._en:(el.getAttribute("data-"+l)||el._en)}
+  function store(){
+    document.querySelectorAll("[data-es]").forEach(function(el){el._en=el.textContent});
+    attrs.forEach(function(a){document.querySelectorAll("[data-es-"+a+"]").forEach(function(el){el["_en_"+a]=el.getAttribute(a)})});
+  }
+  function apply(l){
+    cur=l;
+    document.documentElement.lang=l;
+    document.querySelectorAll("[data-es]").forEach(function(el){el.textContent=tr(el,l)});
+    attrs.forEach(function(a){document.querySelectorAll("[data-es-"+a+"]").forEach(function(el){
+      el.setAttribute(a,l==="en"?el["_en_"+a]:(el.getAttribute("data-"+l+"-"+a)||el["_en_"+a]));
+    })});
+    var sel=document.getElementById("lang-select"); if(sel)sel.value=l;
+    document.title=TITLES[l]||TITLES.en;
+    fitNav();
+  }
+  function fitNav(){
+    var h=document.querySelector("header.top"),nav=document.querySelector("nav.main");
+    if(!h||!nav)return;
+    h.classList.remove("tight");
+    var links=nav.querySelectorAll("a"),brand=h.querySelector(".brand"),lang=h.querySelector(".lang");
+    if(!links.length||!brand)return;
+    var top=function(e){return e.getBoundingClientRect().top};
+    // Tight when the links wrap, or the menu or the language list drops below the logo.
+    if(top(links[links.length-1])>top(links[0])+4||top(nav)>top(brand)+12||(lang&&top(lang)>top(brand)+12))h.classList.add("tight");
+  }
+  window.addEventListener("resize",fitNav);
+  var saved=null;
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  var nav=(navigator.language||"en").toLowerCase().slice(0,2);
+  var initial=LANGS.indexOf(saved)>=0?saved:(LANGS.indexOf(nav)>=0?nav:"en");
+  store();
+  if(initial!=="en")apply(initial);else fitNav();
+  var langSel=document.getElementById("lang-select");
+  if(langSel)langSel.addEventListener("change",function(){
+    apply(langSel.value);
+    try{localStorage.setItem(KEY,langSel.value)}catch(e){}
+  });
+  document.querySelectorAll(".code .copy").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var text=btn.parentNode.querySelector("pre").textContent.trim();
+      var flash=function(msg){
+        btn.textContent=msg;
+        setTimeout(function(){btn.textContent=tr(btn,cur)},1500);
+      };
+      var done=function(){flash(COPIED[cur]||COPIED.en)};
+      var fallback=function(){
+        try{
+          var r=document.createRange();
+          r.selectNodeContents(btn.parentNode.querySelector("pre"));
+          var s=window.getSelection();
+          s.removeAllRanges();
+          s.addRange(r);
+        }catch(e){}
+        flash(PRESS[cur]||PRESS.en);
+      };
+      try{
+        navigator.clipboard.writeText(text).then(done,fallback);
+      }catch(e){fallback()}
+    });
+  });
+})();
+</script>
+</body>
+</html>

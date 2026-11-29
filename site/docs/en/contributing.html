@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributing · SafeHAR Docs</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body data-ui="{&quot;copy&quot;: &quot;Copy&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;presscopy&quot;: &quot;Press ⌘C&quot;, &quot;noresults&quot;: &quot;Nothing found.&quot;}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="../../img/icon.png" width="28" height="28" alt=""><span>SafeHAR <span class="muted">Docs</span></span></a>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <ul id="results" hidden></ul>
+    </div>
+    <a class="plink" href="../../index.html">Product page</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side"><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html" aria-current="page">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></aside>
+  <main id="main">
+    <details class="mnav"><summary>Pages</summary><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html" aria-current="page">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></details>
+    <article>
+<h1>Contributing</h1>
+<p>The project is not public yet. These are the rules for changes until it is.</p>
+<h2 id="rules">Ground rules <a class="anchor" href="#rules" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li><strong>Company-neutral.</strong> The product, its docs, tests and screenshots never name an employer, its apps, servers or data. Use made-up demo data only (<code>api.example.test</code>, <code>Pixel 8</code>, <code>Jane</code>).</li><li><strong>No real recordings in the repo.</strong> Test HAR files are generated (<code>viewer/test/make-fixtures.js</code>) or written by hand with fake values.</li><li><strong>Privacy first.</strong> A change must not make the app send data, listen on more than 127.0.0.1, or write unmasked data when masking is on.</li><li><strong>Every fact in the docs is checked against the code.</strong> Do not describe a button, setting or behaviour you have not found in the code.</li></ul>
+<h2 id="masking">Masking changes <a class="anchor" href="#masking" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The masking rules exist twice: <code>engine/redact.py</code> (app) and <code>viewer/src/core.js</code> (viewer). Change both, then run the engine tests with Node installed: the parity test compares them on the same files. Add a test for every new rule in <code>engine/tests/test_redact.py</code>, and update <a href="masking.html">Masking</a>.</p>
+<h2 id="translations">Translations <a class="anchor" href="#translations" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>UI texts are in <code>app/src/main/resources/i18n/messages_&lt;lang&gt;.properties</code> (UTF-8). English (<code>messages_en.properties</code>) is the source.</p>
+<ul><li>Keep the placeholders <code>{0}</code>, <code>{1}</code> and <code>{mod}</code> (the shortcut key: ⌘ on macOS, Ctrl+ elsewhere).</li><li>Plural texts have keys ending in <code>.one</code>, <code>.few</code>, <code>.many</code>, <code>.other</code> (CLDR rules, see <code>I18n.kt</code>). Give every form your language uses.</li><li><code>I18nTest</code> fails when a language misses a key or a placeholder.</li><li>Check the result on the screenshots: <code>./gradlew :app:test</code> renders every main screen in every language to <code>app/build/screenshots/&lt;lang&gt;-&lt;theme&gt;-*.png</code>. Look for cut text (for example the status pills and buttons are narrow).</li><li>To add a language: add the file, add the code and name to <code>I18n.languages</code>, add plural rules if needed.</li></ul>
+<p>Docs translations: the docs are in English (<code>docs/en/</code>). To add a language, add its code to <code>LANGS</code> and a <code>UI</code> block in <code>site/docs/build.py</code> and put the pages in <code>docs/&lt;code&gt;/</code>. Keep the <code>{#id}</code> of every heading the same as in English; <code>site/docs/build.py --check</code> fails otherwise. Developer pages stay English only.</p>
+<h2 id="screenshots">Screenshots <a class="anchor" href="#screenshots" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>All screenshots are rendered by <code>app/src/test/kotlin/io/github/romantsisyk/safehar/ScreenshotTest.kt</code> from a made-up recording, not taken from a real phone:</p>
+<ul><li><code>siteScreens</code> writes 20 screens × light and dark to <code>app/build/site-screens/</code>. Copy them to <code>site/img/screens/</code> when the UI changes.</li><li>the per-language screens go to <code>app/build/screenshots/</code>.</li></ul>
+<p>To add a screen for the docs, add a case to <code>siteScreens</code> with a state from <code>Recorder.showForTest</code>.</p>
+<h2 id="docs">Docs <a class="anchor" href="#docs" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="code"><pre><code class="lang-bash">python3 -I site/docs/build.py --check</code></pre><button type="button" class="copy">Copy</button></div>
+<p>builds <code>site/docs/</code> from <code>docs/en/*.md</code> and checks every link, anchor and image. Standard library only; no download. The pages and their order are in <code>PAGES</code> in <code>build.py</code>. The output works from the file system (open <code>site/docs/index.html</code>), so keep links relative and use no external files.</p>
+<p>Markdown supported: headings with optional <code>{#id}</code>, paragraphs, lists, fenced code, tables, notes that start with <code>&gt;</code> (<code>&gt; [!WARNING]</code> for a warning), bold, italic, inline code, links, the <code>kbd</code> tag, and an image on its own line as a figure. An image whose name ends in <code>-light.png</code> gets the matching <code>-dark.png</code> in dark mode.</p>
+<h2 id="style">Code style <a class="anchor" href="#style" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li>Kotlin: follow the existing files; no new dependency without a reason (icons are drawn in <code>Icons.kt</code>).</li><li>Python engine: standard library + mitmproxy only.</li><li>Comments say why, not what.</li><li>Run all three test suites before you ask for a review.</li></ul>
+    </article>
+    <nav class="pager"><a class="pn prev" href="build.html"><span>Previous</span>Build from source</a><a class="pn next" href="release.html"><span>Next</span>Release checklist</a></nav>
+    <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="navsec">On this page</p><ul><li><a href="#rules">Ground rules</a></li><li><a href="#masking">Masking changes</a></li><li><a href="#translations">Translations</a></li><li><a href="#screenshots">Screenshots</a></li><li><a href="#docs">Docs</a></li><li><a href="#style">Code style</a></li></ul></nav>
+</div>
+<script src="../search-index.js"></script>
+<script src="../docs.js"></script>
+</body>
+</html>

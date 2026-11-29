@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masking · SafeHAR Docs</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body data-ui="{&quot;copy&quot;: &quot;Copy&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;presscopy&quot;: &quot;Press ⌘C&quot;, &quot;noresults&quot;: &quot;Nothing found.&quot;}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="../../img/icon.png" width="28" height="28" alt=""><span>SafeHAR <span class="muted">Docs</span></span></a>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <ul id="results" hidden></ul>
+    </div>
+    <a class="plink" href="../../index.html">Product page</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side"><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html" aria-current="page">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></aside>
+  <main id="main">
+    <details class="mnav"><summary>Pages</summary><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html" aria-current="page">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></details>
+    <article>
+<h1>Masking</h1>
+<p>Masking is on by default. Private values are replaced <strong>before</strong> anything is written to disk: the work file and the saved HAR never hold them. Masked values show as <code>[REDACTED]</code> (in URLs as <code>REDACTED</code>).</p>
+<figure class="shot"><a href="../../img/screens/04-masked-login-request-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/04-masked-login-request-dark.png"><img src="../../img/screens/04-masked-login-request-light.png" alt="A masked login request" loading="lazy"></picture></a><figcaption>The password, email, Authorization header and device id are masked.</figcaption></figure>
+<figure class="shot"><a href="../../img/screens/05-masked-login-response-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/05-masked-login-response-dark.png"><img src="../../img/screens/05-masked-login-response-light.png" alt="A masked login response" loading="lazy"></picture></a><figcaption>In the response, the token and the email are masked; the other fields stay.</figcaption></figure>
+<p>The rules are the same as in the offline HAR viewer in the source code (<code>viewer/</code>); a test checks that both give the same result.</p>
+<h2 id="masked">What is masked <a class="anchor" href="#masked" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="headers">Headers <a class="anchor" href="#headers" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul><li><code>Authorization</code>, <code>Proxy-Authorization</code>, <code>Cookie</code>, <code>Set-Cookie</code> and other known secret headers such as <code>X-Api-Key</code>, <code>X-Auth-Token</code>, <code>X-CSRF-Token</code>, <code>X-Amz-Security-Token</code>, <code>Sec-WebSocket-Protocol</code>.</li><li>Any header whose name contains <code>token</code>, <code>secret</code>, <code>signature</code>, <code>api-key</code>, <code>apikey</code>, <code>authoriz</code>, <code>session</code>, <code>password</code> or <code>credential</code>, or ends with <code>-sig</code>.</li><li>Device and install ids: names with <code>device-id</code>, <code>installation-id</code>, <code>install-id</code>, <code>channel-id</code>, <code>advertising-id</code>.</li><li>Any header whose name matches a key rule (below).</li><li>For <code>Bearer</code>, <code>Basic</code>, <code>Digest</code> and <code>Token</code> values, the scheme stays: <code>Bearer [REDACTED]</code>.</li><li>URLs in <code>Location</code>, <code>Referer</code>, <code>Content-Location</code>, <code>Origin</code>, <code>Refresh</code> and <code>Link</code> are masked like URLs.</li></ul>
+<h3 id="keys">Keys in JSON, forms and query strings <a class="anchor" href="#keys" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A key is masked when one word of its name is a rule. <code>accessToken</code> is the words <code>access</code> and <code>token</code>, so it matches <code>token</code>. <code>first_name</code> also matches <code>firstname</code>.</p>
+<p>Rules: token, password, passwd, pwd, secret, session, sessionid, sid, auth, authorization, accesstoken, refreshtoken, idtoken, authtoken, clientsecret, clientkey, apikey, cookie, credential(s), signature, sig (whole name only), hmac, nonce, privatekey, otp, verificationcode, pin, passcode, passphrase, pass (whole name only), card, cvv, cvv2, cvc, securitycode, iban, accountnumber, sortcode, email, phone, mobile, msisdn, birth, birthdate, dob, ssn, passport, address, postcode, zip, username, firstname, lastname, surname, fullname, givenname, familyname, deviceid, deviceidentifier, installationid, installid, channelid, advertisingid, jsessionid.</p>
+<p>In URL query strings, fragments and form bodies, the names <code>key</code> and <code>code</code> are masked too (OAuth and one-time codes). In JSON, <code>code</code> is not masked: there it is mostly an error code.</p>
+<h3 id="values">Values anywhere <a class="anchor" href="#values" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Wherever they appear (headers, bodies, URLs, error texts):</p>
+<ul><li>JWTs (<code>eyJ…</code> with three parts);</li><li><code>Bearer</code>, <code>Basic</code> or <code>Token</code> followed by a credential;</li><li>email addresses;</li><li>card numbers: 15 or 16 digits that pass the Luhn check, also with spaces or dashes.</li></ul>
+<h3 id="urls">URLs <a class="anchor" href="#urls" aria-hidden="true" tabindex="-1">#</a></h3>
+<ul><li>query parameters and fragment parameters (<code>#access_token=…</code>) by the key rules;</li><li>matrix parameters such as <code>;jsessionid=…</code>;</li><li><code>user:password@</code> before the host;</li><li>a path segment that holds a JWT, an email or a card number.</li></ul>
+<h3 id="bodies">Bodies <a class="anchor" href="#bodies" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>JSON (also JSON inside a JSON string, and repeated keys), URL-encoded forms (also when sent as <code>text/plain</code>), multipart forms, NDJSON, server-sent events, Socket.IO frames, and <code>"key": "value"</code> pairs in other text such as cut JSON or scripts. All cookie values are masked.</p>
+<h3 id="binary">Binary data <a class="anchor" href="#binary" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>In a masked file:</p>
+<ul><li>binary request and response bodies (protobuf, gRPC, compressed data, files) are left out, with the note <em>Binary body omitted in safe mode (N bytes)</em>;</li><li>file parts of a multipart upload are replaced by a size note; the other form fields are masked as usual;</li><li>binary WebSocket messages are left out, with a note;</li><li>images, fonts, audio and video are <strong>kept</strong>.</li></ul>
+<p>A JSON body that has nothing to mask keeps its original text.</p>
+<h2 id="not-masked">What is not masked <a class="anchor" href="#not-masked" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="note warn"><p>Masking is a safety net, not a guarantee. Look at the file before you share it.</p></div>
+<p>These stay in the file:</p>
+<ul><li>values under keys with unusual names (for example a token in a field called <code>blob</code>);</li><li>phone numbers that are not under a key such as <code>phone</code> or <code>mobile</code>: there is no pattern for phone numbers;</li><li>names, addresses and other personal data in free text;</li><li>ids in URL paths (for example <code>/users/8f3a…/orders</code>);</li><li>IP addresses (the <strong>Server IP</strong> field too), coordinates;</li><li>the host names and paths of every request;</li><li>images, which can show personal data;</li><li>headers that the rules do not name, for example custom tracking headers.</li></ul>
+<p>Some values are masked although they are not secret, because their name matches a rule: for example <code>cardType</code>, <code>sessionCount</code>, <code>emailVerified</code> or an <code>address</code> field that is not a postal address. This makes the file safer, not wrong.</p>
+<h2 id="turn-off">The masking button <a class="anchor" href="#turn-off" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The button in the top bar shows the state:</p>
+<ul><li><strong>Private data hidden</strong> (green): the next recording is masked;</li><li><strong>Private data visible</strong> (orange): the next recording is <strong>not</strong> masked.</li></ul>
+<p>Turning masking off lasts for <strong>one recording</strong>. When that recording starts, the setting goes back to on; after it stops, the app shows <strong>Masking is on again</strong>. A crash cannot leave it off.</p>
+<figure class="shot"><a href="../../img/screens/13-unmasked-recording-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/13-unmasked-recording-dark.png"><img src="../../img/screens/13-unmasked-recording-light.png" alt="A recording without masking" loading="lazy"></picture></a><figcaption>Masking off: the orange label, and the password and token are visible.</figcaption></figure>
+<p>A file recorded without masking is named <code>.UNMASKED.har</code> and its comment says <em>Private data NOT hidden</em>. Treat it like a password file. Never attach it to a ticket or a chat.</p>
+<h2 id="before-sharing">Before you share a file <a class="anchor" href="#before-sharing" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol><li>Share only <code>.safe.har</code> files.</li><li>Open the file (for example in Chrome DevTools or a text editor) and search it for what you know is private: your test user's email, name, phone number, account number.</li><li>Look at the requests to hosts you do not know.</li></ol>
+<p>Each row with a shield in the list had masked values; the <strong>Summary</strong> tab says how many.</p>
+    </article>
+    <nav class="pager"><a class="pn prev" href="settings.html"><span>Previous</span>Settings</a><a class="pn next" href="files.html"><span>Next</span>Files and formats</a></nav>
+    <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="navsec">On this page</p><ul><li><a href="#masked">What is masked</a></li><li><a href="#not-masked">What is not masked</a></li><li><a href="#turn-off">The masking button</a></li><li><a href="#before-sharing">Before you share a file</a></li></ul></nav>
+</div>
+<script src="../search-index.js"></script>
+<script src="../docs.js"></script>
+</body>
+</html>

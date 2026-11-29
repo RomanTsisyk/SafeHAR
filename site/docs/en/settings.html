@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · SafeHAR Docs</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body data-ui="{&quot;copy&quot;: &quot;Copy&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;presscopy&quot;: &quot;Press ⌘C&quot;, &quot;noresults&quot;: &quot;Nothing found.&quot;}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="../../img/icon.png" width="28" height="28" alt=""><span>SafeHAR <span class="muted">Docs</span></span></a>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <ul id="results" hidden></ul>
+    </div>
+    <a class="plink" href="../../index.html">Product page</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side"><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html" aria-current="page">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></aside>
+  <main id="main">
+    <details class="mnav"><summary>Pages</summary><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html" aria-current="page">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></details>
+    <article>
+<h1>Settings</h1>
+<p>Open with the settings button, Tools → <strong>Settings…</strong> or <kbd>⌘,</kbd>. Press <strong>Save</strong> to keep the changes. Settings are locked during a recording.</p>
+<figure class="shot"><a href="../../img/screens/17-settings-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/17-settings-dark.png"><img src="../../img/screens/17-settings-light.png" alt="Settings" loading="lazy"></picture></a><figcaption>The settings dialog.</figcaption></figure>
+<p>The settings are stored in <code>settings.json</code> in the <a href="files.html#app-data">app data folder</a>. The key name is given for each setting.</p>
+<h2 id="appearance">Appearance <a class="anchor" href="#appearance" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="tw"><table><thead><tr><th scope="col">Setting</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">Key</th></tr></thead><tbody><tr><td>Theme</td><td><strong>Same as the system</strong>, <strong>Light</strong>, <strong>Dark</strong></td><td>Same as the system</td><td><code>theme</code> (<code>system</code>, <code>light</code>, <code>dark</code>)</td></tr><tr><td>Text size</td><td><strong>A−</strong>, <strong>A</strong>, <strong>A+</strong></td><td>A</td><td><code>textScale</code> (0.9, 1.0, 1.15)</td></tr></tbody></table></div>
+<p>On macOS the title bar takes the new theme at the next start.</p>
+<h2 id="language">Language <a class="anchor" href="#language" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>English, Українська, Polski, Čeština, Deutsch, Français, Italiano, Español, or <strong>Same as the system</strong> (key <code>language</code>: <code>system</code> or a code such as <code>uk</code>). The text changes at once. If the system language is not one of these, English is used. Some translations are not yet reviewed by native speakers. The macOS app menu (About, Hide, Quit) stays in English.</p>
+<h2 id="recording">Recording <a class="anchor" href="#recording" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="folder">Save recordings to <a class="anchor" href="#folder" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>The folder for HAR files. Default: <code>SafeHAR Recordings</code> in your home folder (key <code>recordingsDir</code>). The work files of a recording go to the hidden <code>.sessions</code> folder inside it, so recorded data stays on the disk you choose.</p>
+<p>The default is outside Documents and Desktop, because iCloud and OneDrive often sync those. If the folder you choose looks synced (iCloud Drive, a Desktop &amp; Documents folder in iCloud, OneDrive, Dropbox, Google Drive, Box), the field turns red and the app shows a notice at start. Use an encrypted disk for company data.</p>
+<h3 id="port">Proxy port <a class="anchor" href="#port" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Default 8090 (key <code>port</code>). Allowed: 1024–65535. If the port is busy, the first free port of the next 19 is used. The phone reaches it through <code>adb reverse</code>, so the number only needs to be free on this computer.</p>
+<h3 id="body-limit">Largest body to keep (MB) <a class="anchor" href="#body-limit" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Default 2 (key <code>maxBodyMb</code>). Allowed: 0–64. A request or response body over the limit is left out of the file; the request itself is kept. 0 keeps no bodies.</p>
+<p>The proxy streams every body larger than 4 MB or larger than the limit (whichever is bigger) without keeping it. A body between the limit and that size is left out with a note of its size. A streamed response body gets the note <em>Body streamed by the proxy (large file), not saved.</em>; a streamed request body gets no note.</p>
+<p>The response limit counts characters of the body as stored in the HAR file. A binary body is stored as base64, which is about 4/3 of its size in bytes.</p>
+<h3 id="passthrough">Hosts to pass through <a class="anchor" href="#passthrough" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>Comma-separated host names (key <code>passthrough</code>), for example <code>example.com, telemetry.example.net</code>. These hosts are not decrypted and not recorded; their traffic goes to the server untouched. A name covers its subdomains. Not case-sensitive.</p>
+<p>Use it for hosts you do not need, or for hosts that break when decrypted.</p>
+<h2 id="tls">TLS <a class="anchor" href="#tls" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="client-cert">Client certificate (mTLS) <a class="anchor" href="#client-cert" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A PEM file that holds the client certificate <strong>and</strong> its private key (key <code>clientCert</code>). The proxy shows it to servers that ask for a client certificate. Leave empty if no server needs one.</p>
+<p>If your certificate and key are in two files, put both in one file, certificate first:</p>
+<div class="code"><pre><code>cat client.crt client.key &gt; client.pem</code></pre><button type="button" class="copy">Copy</button></div>
+<h3 id="upstream-ca">Company CA for upstream TLS <a class="anchor" href="#upstream-ca" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>A PEM or DER file with one or more CA certificates (key <code>upstreamCa</code>): the private CA that signs your servers, or the CA of a network that inspects TLS. The app writes a file that holds your CA <strong>and</strong> the public roots of its Java runtime (<code>mitmproxy/upstream-trust.pem</code> in the app data folder) and gives that to the proxy, so public servers stay trusted.</p>
+<h2 id="tools">Tools <a class="anchor" href="#tools" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="tw"><table><thead><tr><th scope="col">Setting</th><th scope="col">Empty means</th><th scope="col">Key</th></tr></thead><tbody><tr><td>adb</td><td>The app finds adb by itself (Android SDK folders, <code>PATH</code>). See <a href="install.html#adb">Install → adb</a>.</td><td><code>adbPath</code></td></tr><tr><td>mitmdump</td><td>The mitmproxy built into the app.</td><td><code>mitmdumpPath</code></td></tr></tbody></table></div>
+<p>The folder buttons open a file chooser. A custom mitmdump must be a compatible mitmproxy (the app is tested with 12.3.1).</p>
+<h2 id="hidden">Not in the dialog <a class="anchor" href="#hidden" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="tw"><table><thead><tr><th scope="col">Key</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>lastSerial</code></td><td>The phone chosen last time.</td></tr></tbody></table></div>
+<p>The masking button is not stored: every start of the app begins with masking on, and "off" lasts one recording at most.</p>
+<p>To reset all settings, quit the app and delete <code>settings.json</code>.</p>
+    </article>
+    <nav class="pager"><a class="pn prev" href="faq.html"><span>Previous</span>FAQ</a><a class="pn next" href="masking.html"><span>Next</span>Masking</a></nav>
+    <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="navsec">On this page</p><ul><li><a href="#appearance">Appearance</a></li><li><a href="#language">Language</a></li><li><a href="#recording">Recording</a></li><li><a href="#tls">TLS</a></li><li><a href="#tools">Tools</a></li><li><a href="#hidden">Not in the dialog</a></li></ul></nav>
+</div>
+<script src="../search-index.js"></script>
+<script src="../docs.js"></script>
+</body>
+</html>

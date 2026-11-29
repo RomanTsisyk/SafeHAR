@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First recording · SafeHAR Docs</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body data-ui="{&quot;copy&quot;: &quot;Copy&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;presscopy&quot;: &quot;Press ⌘C&quot;, &quot;noresults&quot;: &quot;Nothing found.&quot;}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="../../img/icon.png" width="28" height="28" alt=""><span>SafeHAR <span class="muted">Docs</span></span></a>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <ul id="results" hidden></ul>
+    </div>
+    <a class="plink" href="../../index.html">Product page</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side"><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html" aria-current="page">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></aside>
+  <main id="main">
+    <details class="mnav"><summary>Pages</summary><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html" aria-current="page">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></details>
+    <article>
+<h1>First recording</h1>
+<p>This takes about five minutes the first time. Later recordings are one click.</p>
+<h2 id="connect">1. Connect the phone <a class="anchor" href="#connect" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol><li>On the phone, turn on <strong>Developer options</strong> and <strong>USB debugging</strong>.</li><li>Connect the phone by USB. When the phone asks <strong>Allow USB debugging?</strong>, tap <strong>Allow</strong>.</li><li>Start SafeHAR. The phone shows in the phone menu at the top left. If it is the only phone, the app picks it. Next time the app picks the phone you used last.</li></ol>
+<figure class="shot"><a href="../../img/screens/01-welcome-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/01-welcome-dark.png"><img src="../../img/screens/01-welcome-light.png" alt="The first screen with a phone found over USB" loading="lazy"></picture></a><figcaption>The first screen: the phone is found and ready to record.</figcaption></figure>
+<p>If the phone menu says <strong>tap Allow on the phone</strong> or <strong>offline</strong>, or the phone is not in the list, see <a href="troubleshooting.html#phone">Troubleshooting</a>.</p>
+<h2 id="certificate">2. Put the certificate on the phone (once) <a class="anchor" href="#certificate" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The phone must trust the proxy certificate of this computer, or you see no HTTPS.</p>
+<ol><li>Press the key button at the top (or <strong>Certificate…</strong> on the first screen), then <strong>Copy to phone</strong>. The app makes the certificate if it does not exist yet, so you do not need to record first. The file goes to the phone's Download folder as <code>safehar-ca.crt</code>.</li><li>On the phone, install it as a <strong>CA certificate</strong>. The exact menu depends on the phone: see <a href="certificate.html#install">Certificate on the phone</a>.</li></ol>
+<figure class="shot"><a href="../../img/screens/18-certificate-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/18-certificate-dark.png"><img src="../../img/screens/18-certificate-light.png" alt="The certificate dialog" loading="lazy"></picture></a><figcaption>The certificate dialog: Copy to phone, then the steps on the phone.</figcaption></figure>
+<h2 id="debug-build">3. Use a build that trusts the certificate <a class="anchor" href="#debug-build" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Since Android 7 an app trusts a user-installed certificate only when its network security config allows it. Usually this is a <strong>debug build</strong> of your own app. Release builds and most other apps do not trust it, and that is fine: their hosts are passed through and listed in one notice. See <a href="certificate.html#which-apps">Which apps trust it</a>.</p>
+<h2 id="record">4. Record <a class="anchor" href="#record" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol><li>Press <strong>Record</strong> (<kbd>⌘R</kbd>). The app sets the proxy on the phone. This takes 1–3 seconds.</li><li>Use your app on the phone. Requests show up in the list as they finish.</li><li>Click a request to see its details on the right.</li></ol>
+<figure class="shot"><a href="../../img/screens/03-recording-response-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/03-recording-response-dark.png"><img src="../../img/screens/03-recording-response-light.png" alt="A recording in progress" loading="lazy"></picture></a><figcaption>Recording: the red REC label shows the time and the number of requests.</figcaption></figure>
+<h2 id="save">5. Stop and save <a class="anchor" href="#save" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Press <strong>Stop and save</strong> (<kbd>⌘R</kbd>). The app turns the phone proxy off and writes the HAR file to the recordings folder. <strong>Show file</strong> opens the folder.</p>
+<figure class="shot"><a href="../../img/screens/14-saved-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/14-saved-dark.png"><img src="../../img/screens/14-saved-light.png" alt="After the save" loading="lazy"></picture></a><figcaption>Saved: the file name shows in the status bar, and Show file opens the folder.</figcaption></figure>
+<p>The phone proxy is turned off also when you quit the app, when the app crashes, or when you pull the cable. See <a href="recording.html#proxy-off">How recording works</a>.</p>
+<h2 id="next">Next <a class="anchor" href="#next" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li>Open the file in Chrome DevTools (Network → Import HAR) or Charles (File → Import). See <a href="files.html#open">Files and formats</a>.</li><li>Before you share a file, read <a href="masking.html#before-sharing">Masking</a>.</li></ul>
+    </article>
+    <nav class="pager"><a class="pn prev" href="install.html"><span>Previous</span>Install</a><a class="pn next" href="certificate.html"><span>Next</span>Certificate on the phone</a></nav>
+    <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="navsec">On this page</p><ul><li><a href="#connect">1. Connect the phone</a></li><li><a href="#certificate">2. Put the certificate on the phone (once)</a></li><li><a href="#debug-build">3. Use a build that trusts the certificate</a></li><li><a href="#record">4. Record</a></li><li><a href="#save">5. Stop and save</a></li><li><a href="#next">Next</a></li></ul></nav>
+</div>
+<script src="../search-index.js"></script>
+<script src="../docs.js"></script>
+</body>
+</html>

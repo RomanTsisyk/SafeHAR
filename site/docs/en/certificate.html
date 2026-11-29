@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate on the phone · SafeHAR Docs</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body data-ui="{&quot;copy&quot;: &quot;Copy&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;presscopy&quot;: &quot;Press ⌘C&quot;, &quot;noresults&quot;: &quot;Nothing found.&quot;}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="../../img/icon.png" width="28" height="28" alt=""><span>SafeHAR <span class="muted">Docs</span></span></a>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <ul id="results" hidden></ul>
+    </div>
+    <a class="plink" href="../../index.html">Product page</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side"><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html" aria-current="page">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></aside>
+  <main id="main">
+    <details class="mnav"><summary>Pages</summary><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html" aria-current="page">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></details>
+    <article>
+<h1>Certificate on the phone</h1>
+<p>To read HTTPS, the proxy decrypts the traffic with its own certificate authority (CA). The phone must trust that CA. Do this once per phone. Use test phones only.</p>
+<h2 id="copy">Copy the certificate to the phone <a class="anchor" href="#copy" aria-hidden="true" tabindex="-1">#</a></h2>
+<ol><li>Connect the phone and choose it in the phone menu.</li><li>Press the key button at the top (or Tools → <strong>Proxy Certificate…</strong>), then <strong>Copy to phone</strong>.</li></ol>
+<p>The app makes the CA the first time it needs it (it starts mitmproxy for a moment). Then adb copies the certificate to <code>/sdcard/Download/safehar-ca.crt</code> on the phone. The certificate is the same for every phone that this computer records. It contains no private key.</p>
+<figure class="shot"><a href="../../img/screens/18-certificate-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/18-certificate-dark.png"><img src="../../img/screens/18-certificate-light.png" alt="The certificate dialog" loading="lazy"></picture></a><figcaption>The certificate dialog. After Copy to phone, step 1 shows a check mark.</figcaption></figure>
+<p>If the dialog says <strong>Connect and select a phone first</strong>, choose the phone in the phone menu. If it says <strong>Could not make the proxy certificate</strong>, see <a href="troubleshooting.html#certificate">Troubleshooting</a>.</p>
+<h2 id="install">Install it on the phone <a class="anchor" href="#install" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Android does not let an app install a CA. You install it by hand, in the phone's Settings.</p>
+<p><strong>The quick way on any phone:</strong> open Settings, search for <strong>CA certificate</strong>, open the result, choose <code>safehar-ca.crt</code> in Download.</p>
+<p>The menu path is different between Android versions and phone makers. Usual paths:</p>
+<div class="tw"><table><thead><tr><th scope="col">Phone</th><th scope="col">Path</th></tr></thead><tbody><tr><td>Android 11 and later, stock (for example Pixel)</td><td>Settings → Security (&amp; privacy) → More security settings → Encryption &amp; credentials → Install a certificate → <strong>CA certificate</strong></td></tr><tr><td>Samsung (One UI)</td><td>Settings → Security and privacy → More security settings → Install from device storage → <strong>CA certificate</strong></td></tr><tr><td>Android 7–10</td><td>Settings → Security → Encryption &amp; credentials → Install from storage. On many phones you can also tap the file in the Downloads app.</td></tr><tr><td>Emulator</td><td>The same as stock Android.</td></tr></tbody></table></div>
+<p>What to expect:</p>
+<ul><li>Android shows a warning that a network can be monitored. Tap <strong>Install anyway</strong>.</li><li>If the phone has no screen lock, Android can ask you to set a PIN or pattern first.</li><li>Since Android 11, tapping the <code>.crt</code> file in a file manager does not install a CA. Use Settings.</li><li>To check: Settings → Encryption &amp; credentials → <strong>Trusted credentials</strong> → <strong>User</strong> tab shows the certificate (its name starts with <code>mitmproxy</code>).</li></ul>
+<h2 id="which-apps">Which apps trust it <a class="anchor" href="#which-apps" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Since Android 7 (API 24), an app trusts user-installed CAs only when its network security config says so. That means:</p>
+<div class="tw"><table><thead><tr><th scope="col">App</th><th scope="col">Recorded?</th></tr></thead><tbody><tr><td>Your debug build with <code>&lt;debug-overrides&gt;</code> that trust user certificates</td><td>Yes</td></tr><tr><td>An app with <code>targetSdkVersion</code> 23 or lower</td><td>Yes</td></tr><tr><td>Release builds, most apps from the store, Google services</td><td>No: passed through and listed in one notice</td></tr><tr><td>Apps that pin certificates (for example OkHttp <code>CertificatePinner</code>)</td><td>No, unless pinning is off in the debug build</td></tr><tr><td>Chrome and WebView pages</td><td>Usually yes (they follow the user CA store or the app's config)</td></tr></tbody></table></div>
+<p>When the phone rejects the certificate for a host, the app shows the notice <strong>Not recorded, passed through: N hosts that do not trust the proxy certificate</strong> and stops decrypting that host for the rest of the recording. This is normal for Google and system services.</p>
+<h2 id="debug-config">Debug build: network security config <a class="anchor" href="#debug-config" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>For your own app, add a config that trusts user CAs in debug builds only. Release builds are not changed: <code>debug-overrides</code> applies only when the app is debuggable.</p>
+<p><code>res/xml/network_security_config.xml</code>:</p>
+<div class="code"><pre><code class="lang-xml">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;network-security-config&gt;
+    &lt;debug-overrides&gt;
+        &lt;trust-anchors&gt;
+            &lt;certificates src="user" /&gt;
+            &lt;certificates src="system" /&gt;
+        &lt;/trust-anchors&gt;
+    &lt;/debug-overrides&gt;
+&lt;/network-security-config&gt;</code></pre><button type="button" class="copy">Copy</button></div>
+<p><code>AndroidManifest.xml</code>:</p>
+<div class="code"><pre><code class="lang-xml">&lt;application
+    android:networkSecurityConfig="@xml/network_security_config"
+    ... &gt;</code></pre><button type="button" class="copy">Copy</button></div>
+<p>If the app already has a network security config, add the <code>&lt;debug-overrides&gt;</code> block to it. If the app pins certificates in code, turn pinning off in debug builds.</p>
+<h2 id="remove">Remove the certificate <a class="anchor" href="#remove" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>On the phone: Settings → Security → Encryption &amp; credentials → <strong>User credentials</strong> (or <strong>Trusted credentials</strong> → <strong>User</strong>), choose the certificate, <strong>Remove</strong>. Delete <code>safehar-ca.crt</code> from Download too.</p>
+<p>Remove it when you stop testing. Anyone who has the CA key from the app data folder of this computer can read the HTTPS traffic of a phone that trusts it.</p>
+<h2 id="new-ca">Make a new certificate <a class="anchor" href="#new-ca" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>To make a new CA (for example after the computer was shared or the key may have leaked):</p>
+<ol><li>Quit SafeHAR.</li><li>Delete the <code>mitmproxy</code> folder in the app data folder (on macOS: <code>~/Library/Application Support/SafeHAR/mitmproxy</code>).</li><li>Start the app and <strong>Copy to phone</strong> again. Remove the old certificate from every phone.</li></ol>
+<h2 id="notice">The "First time with this phone?" notice <a class="anchor" href="#notice" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The notice shows at the start of a recording until <strong>Copy to phone</strong> works once. After that it does not show again, for any phone, because the app does not know which phones have the certificate. Close it with its X.</p>
+    </article>
+    <nav class="pager"><a class="pn prev" href="first-recording.html"><span>Previous</span>First recording</a><a class="pn next" href="window.html"><span>Next</span>The window</a></nav>
+    <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="navsec">On this page</p><ul><li><a href="#copy">Copy the certificate to the phone</a></li><li><a href="#install">Install it on the phone</a></li><li><a href="#which-apps">Which apps trust it</a></li><li><a href="#debug-config">Debug build: network security config</a></li><li><a href="#remove">Remove the certificate</a></li><li><a href="#new-ca">Make a new certificate</a></li><li><a href="#notice">The &quot;First time with this phone?&quot; notice</a></li></ul></nav>
+</div>
+<script src="../search-index.js"></script>
+<script src="../docs.js"></script>
+</body>
+</html>

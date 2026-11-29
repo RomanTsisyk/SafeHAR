@@ -1,0 +1,36 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- App icon: phone, traffic flow, privacy shield. Generated with Figma AI, cleaned by hand. Tile on the Apple 824/1024 grid. -->
+<g id="icon" transform="translate(100 100) scale(0.93636) translate(-72 -56)">
+<g id="soft-shadow">
+<path id="Vector" opacity="0.035" d="M753 71H271C156.677 71 64 163.677 64 278V760C64 874.323 156.677 967 271 967H753C867.323 967 960 874.323 960 760V278C960 163.677 867.323 71 753 71Z" fill="#17245D"/>
+<path id="Vector_2" opacity="0.055" d="M753 73H271C159.991 73 70 162.991 70 274V756C70 867.009 159.991 957 271 957H753C864.009 957 954 867.009 954 756V274C954 162.991 864.009 73 753 73Z" fill="#17245D"/>
+<path id="Vector_3" opacity="0.08" d="M753 75H271C163.304 75 76 162.304 76 270V752C76 859.696 163.304 947 271 947H753C860.696 947 948 859.696 948 752V270C948 162.304 860.696 75 753 75Z" fill="#17245D"/>
+</g>
+<g id="app-tile">
+<path id="Vector_4" d="M756 56H268C159.752 56 72 143.752 72 252V740C72 848.248 159.752 936 268 936H756C864.248 936 952 848.248 952 740V252C952 143.752 864.248 56 756 56Z" fill="url(#paint0_linear_0_1)"/>
+</g>
+<g id="phone">
+<path id="Vector_5" d="M310 270H472C497.405 270 518 290.595 518 316V676C518 701.405 497.405 722 472 722H310C284.595 722 264 701.405 264 676V316C264 290.595 284.595 270 310 270Z" stroke-width="32" stroke="white"/>
+<path id="Vector_6" d="M362 318H420" stroke-width="24" stroke-linecap="round" stroke="white"/>
+<path id="Vector_7" d="M365 672H417" stroke-width="24" stroke-linecap="round" stroke="white"/>
+</g>
+<g id="traffic-flow">
+<path id="Vector_8" d="M561 430H581C612 430 612 465 644 465H660" stroke-width="28" stroke-linecap="round" stroke="white"/>
+<path id="Vector_9" d="M561 532H581C612 532 612 507 644 507H660" stroke-width="28" stroke-linecap="round" stroke="white"/>
+</g>
+<g id="privacy-shield">
+<path id="Vector_10" d="M723 410C744 428 770 438 796 442V522C796 578 767 611 723 636C679 611 650 578 650 522V442C676 438 702 428 723 410Z" fill="url(#paint1_linear_0_1)" stroke-width="28" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_11" d="M687 518L713 544L758 493" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1" x1="-1.00136e-05" y1="56" x2="-1.00136e-05" y2="936" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5B7BFF"/>
+<stop offset="1" stop-color="#2F49C9"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_1" x1="2.58668e-05" y1="56" x2="2.58668e-05" y2="936" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5B7BFF"/>
+<stop offset="1" stop-color="#2F49C9"/>
+</linearGradient>
+</defs>
+</svg>

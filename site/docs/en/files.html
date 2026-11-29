@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files and formats · SafeHAR Docs</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../../img/icon.png">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body data-ui="{&quot;copy&quot;: &quot;Copy&quot;, &quot;copied&quot;: &quot;Copied&quot;, &quot;presscopy&quot;: &quot;Press ⌘C&quot;, &quot;noresults&quot;: &quot;Nothing found.&quot;}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="../../img/icon.png" width="28" height="28" alt=""><span>SafeHAR <span class="muted">Docs</span></span></a>
+    <div class="search" role="search">
+      <input type="search" id="q" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+      <ul id="results" hidden></ul>
+    </div>
+    <a class="plink" href="../../index.html">Product page</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side"><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html" aria-current="page">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></aside>
+  <main id="main">
+    <details class="mnav"><summary>Pages</summary><nav aria-label="Pages"><p class="navsec">User guide</p><ul><li><a href="index.html">SafeHAR docs</a></li><li><a href="install.html">Install</a></li><li><a href="first-recording.html">First recording</a></li><li><a href="certificate.html">Certificate on the phone</a></li><li><a href="window.html">The window</a></li><li><a href="recording.html">How recording works</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul><p class="navsec">Reference</p><ul><li><a href="settings.html">Settings</a></li><li><a href="masking.html">Masking</a></li><li><a href="files.html" aria-current="page">Files and formats</a></li><li><a href="security.html">Security and privacy</a></li></ul><p class="navsec">Developers</p><ul><li><a href="build.html">Build from source</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="release.html">Release checklist</a></li></ul></nav></details>
+    <article>
+<h1>Files and formats</h1>
+<h2 id="names">Recording file names <a class="anchor" href="#names" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Recordings go to the recordings folder (default <code>~/SafeHAR Recordings</code>). The name is the start time and the phone model:</p>
+<p><code>2026-11-23_101502_Pixel-8.safe.har</code></p>
+<div class="tw"><table><thead><tr><th scope="col">Ending</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>.safe.har</code></td><td>Masking was on.</td></tr><tr><td><code>.UNMASKED.har</code></td><td>Masking was off. The file holds private data.</td></tr><tr><td><code>.recovered.safe.har</code></td><td>Recovered after a crash; masking was on.</td></tr><tr><td><code>.recovered.UNMASKED.har</code></td><td>Recovered after a crash; masking was off or unknown.</td></tr><tr><td><code>.har.part</code></td><td>A file being written. It is renamed when complete, and removed if writing fails.</td></tr></tbody></table></div>
+<p>Without a phone, the name is only the date and time. Characters other than letters, digits and <code>-</code> in the model name become <code>-</code>.</p>
+<h2 id="app-data">Where files live <a class="anchor" href="#app-data" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="app-data-folder">App data folder <a class="anchor" href="#app-data-folder" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="tw"><table><thead><tr><th scope="col">System</th><th scope="col">Folder</th></tr></thead><tbody><tr><td>macOS</td><td><code>~/Library/Application Support/SafeHAR</code></td></tr><tr><td>Windows</td><td><code>%APPDATA%\SafeHAR</code></td></tr><tr><td>Linux</td><td><code>$XDG_DATA_HOME/safehar</code>, or <code>~/.local/share/safehar</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th scope="col">Inside</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>settings.json</code></td><td>The <a href="settings.html">settings</a>.</td></tr><tr><td><code>phone-state.json</code></td><td>Exists only while a phone is set up for recording: the serial, port and earlier proxy, so a crash can be undone at the next start.</td></tr><tr><td><code>mitmproxy/mitmproxy-ca.pem</code>, <code>mitmproxy-ca.p12</code></td><td>The proxy CA <strong>with its private key</strong>. Keep it private.</td></tr><tr><td><code>mitmproxy/mitmproxy-ca-cert.pem</code>, <code>.cer</code>, <code>.p12</code></td><td>The CA certificate only (no key). The <code>.cer</code> goes to the phone.</td></tr><tr><td><code>mitmproxy/mitmproxy-dhparam.pem</code></td><td>TLS parameters made with the CA.</td></tr><tr><td><code>mitmproxy/upstream-trust.pem</code></td><td>Only with a company CA set: your CA plus the public roots.</td></tr><tr><td><code>mitmproxy/installed-hint</code></td><td>Marks that <strong>Copy to phone</strong> worked once.</td></tr><tr><td><code>engines/&lt;id&gt;/</code></td><td>The built-in mitmproxy, unpacked on first start. Replaced when the app is updated.</td></tr></tbody></table></div>
+<h3 id="recordings-folder">Recordings folder <a class="anchor" href="#recordings-folder" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="tw"><table><thead><tr><th scope="col">Inside</th><th scope="col">What it is</th></tr></thead><tbody><tr><td><code>*.har</code></td><td>The recordings.</td></tr><tr><td><code>.sessions/&lt;name&gt;/</code></td><td>The work folder of a recording: <code>entries.jsonl</code> (one masked HAR entry per line), <code>meta.json</code> (name and masking), <code>saved</code> (written after the save). Deleted when the next recording starts or the app quits. A folder without <code>saved</code> is recovered at the next start.</td></tr></tbody></table></div>
+<h3 id="permissions">Permissions <a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a></h3>
+<p>On macOS and Linux, the app data folder, the <code>.sessions</code> folder and every work folder are readable only by your user (<code>0700</code>), and <code>entries.jsonl</code> and every HAR file only by your user (<code>0600</code>). On Windows the files are in your user profile.</p>
+<h2 id="har">The HAR file <a class="anchor" href="#har" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>A standard HAR 1.2 file, UTF-8, the same entry format as mitmproxy's own HAR export. Entries are sorted by start time (in recovered files: in the order the requests finished).</p>
+<div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td><code>log.creator</code></td><td><code>{"name": "SafeHAR", "version": "0.2.1", "comment": "mitmproxy 12.3.1"}</code>; in recovered files the comment is <code>recovered</code>.</td></tr><tr><td><code>log.comment</code></td><td><code>Recorded by SafeHAR. Private data hidden: N values masked.</code>, or <code>… Private data NOT hidden.</code>, or <code>Recovered by SafeHAR after an unexpected stop.</code></td></tr><tr><td><code>entries[].comment</code></td><td>An error text, or <em>WebSocket still open when the recording stopped…</em></td></tr><tr><td><code>entries[]._webSocketMessages</code></td><td>WebSocket messages (<code>type</code> send/receive, <code>time</code>, <code>opcode</code>, <code>data</code>), the format Chrome uses.</td></tr><tr><td><code>entries[]._webSocketMessagesTruncated</code></td><td>The real number of messages, when there were more than 5,000.</td></tr><tr><td><code>request.postData._encoding</code></td><td><code>base64</code> when a binary request body is stored as base64.</td></tr><tr><td><code>…content.comment</code> / <code>postData.comment</code></td><td>Why a body is missing (see <a href="#limits">Limits</a>).</td></tr></tbody></table></div>
+<h3 id="limits">Limits and notes in the file <a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a></h3>
+<div class="tw"><table><thead><tr><th scope="col">Note in the file</th><th scope="col">Why</th></tr></thead><tbody><tr><td><code>Request body not saved: N bytes.</code></td><td>The request body is over the <a href="settings.html#body-limit">body limit</a>.</td></tr><tr><td><code>Body not saved: N characters.</code></td><td>The response body is over the body limit.</td></tr><tr><td><code>Body streamed by the proxy (large file), not saved.</code></td><td>The response body is larger than 4 MB or larger than the body limit, whichever is bigger.</td></tr><tr><td><code>Binary body omitted in safe mode (N bytes).</code></td><td>Masked file: binary body left out.</td></tr><tr><td><code>Contents of N file part(s) omitted in safe mode.</code></td><td>Masked file: uploaded files left out.</td></tr><tr><td><code>Binary message omitted in safe mode (N bytes).</code></td><td>Masked file: binary WebSocket message left out.</td></tr><tr><td><code>[binary omitted in safe mode: N bytes]</code></td><td>Inside a multipart body: one binary part.</td></tr><tr><td><code>_truncated: N</code> on a WebSocket message</td><td>The text message was longer than 65,536 characters and was cut; N is its real length.</td></tr></tbody></table></div>
+<h2 id="open">Open the file <a class="anchor" href="#open" aria-hidden="true" tabindex="-1">#</a></h2>
+<div class="tw"><table><thead><tr><th scope="col">Tool</th><th scope="col">How</th></tr></thead><tbody><tr><td>Chrome or Edge DevTools</td><td>Network tab → Import HAR (the up-arrow button), or drag the file onto the Network tab.</td></tr><tr><td>Firefox DevTools</td><td>Network tab → the gear menu → Import HAR.</td></tr><tr><td>Charles</td><td>File → Import.</td></tr><tr><td>Offline HAR viewer</td><td>In the source code, <code>viewer/dist/har-viewer.html</code>: drag the file onto the page. It is not part of the <code>.dmg</code>.</td></tr><tr><td>Any text editor</td><td>It is JSON. Large files are easier in a JSON viewer.</td></tr></tbody></table></div>
+<p>SafeHAR itself cannot open a HAR file yet (planned).</p>
+    </article>
+    <nav class="pager"><a class="pn prev" href="masking.html"><span>Previous</span>Masking</a><a class="pn next" href="security.html"><span>Next</span>Security and privacy</a></nav>
+    <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>
+  </main>
+  <nav class="toc" aria-label="On this page"><p class="navsec">On this page</p><ul><li><a href="#names">Recording file names</a></li><li><a href="#app-data">Where files live</a></li><li><a href="#har">The HAR file</a></li><li><a href="#open">Open the file</a></li></ul></nav>
+</div>
+<script src="../search-index.js"></script>
+<script src="../docs.js"></script>
+</body>
+</html>
