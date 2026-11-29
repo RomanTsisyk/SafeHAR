@@ -19,7 +19,7 @@ Open [`site/docs/index.html`](site/docs/index.html) in a browser (works from the
 - Reference: [settings](docs/en/settings.md), [masking](docs/en/masking.md), [files and formats](docs/en/files.md), [security and privacy](docs/en/security.md)
 - Developers: [build from source](docs/en/build.md), [contributing](docs/en/contributing.md), [release checklist](docs/en/release.md)
 
-Product page: [`site/index.html`](site/index.html).
+Product page: https://romantsisyk.github.io/SafeHAR/ (source: [`site/index.html`](site/index.html)). Download: [Releases](https://github.com/RomanTsisyk/SafeHAR/releases/latest).
 
 ## Status (0.2.1)
 
