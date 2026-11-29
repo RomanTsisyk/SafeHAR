@@ -20,7 +20,7 @@ Use made-up values.
 
 - Apps that do not trust the user CA.
 - Phone numbers that are not under a phone, mobile or msisdn key.
-  This is a documented limit. See `docs/en/masking.md`.
+  This is a documented limit. See [What is not masked](docs/en/masking.md#not-masked).
 
 ## Supported versions
 

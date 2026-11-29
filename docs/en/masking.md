@@ -1,6 +1,6 @@
 # Masking
 
-Masking is on by default. Private values are replaced **before** anything is written to disk: the work file and the saved HAR never hold them. Masked values show as `[REDACTED]` (in URLs as `REDACTED`).
+Masking is on by default. Private values are replaced **before** anything is written to disk: the work file and the saved HAR never hold them. Masked values show as `[REDACTED]` (in URLs and URL-encoded form bodies as `REDACTED`).
 
 ![A masked login request](../../site/img/screens/04-masked-login-request-light.png "The password, email, Authorization header and device id are masked.")
 
@@ -25,7 +25,7 @@ A key is masked when one word of its name is a rule. `accessToken` is the words 
 
 Rules: token, password, passwd, pwd, secret, session, sessionid, sid, auth, authorization, accesstoken, refreshtoken, idtoken, authtoken, clientsecret, clientkey, apikey, cookie, credential(s), signature, sig (whole name only), hmac, nonce, privatekey, otp, verificationcode, pin, passcode, passphrase, pass (whole name only), card, cvv, cvv2, cvc, securitycode, iban, accountnumber, sortcode, email, phone, mobile, msisdn, birth, birthdate, dob, ssn, passport, address, postcode, zip, username, firstname, lastname, surname, fullname, givenname, familyname, deviceid, deviceidentifier, installationid, installid, channelid, advertisingid, jsessionid.
 
-In URL query strings, fragments and form bodies, the names `key` and `code` are masked too (OAuth and one-time codes). In JSON, `code` is not masked: there it is mostly an error code.
+In URL query strings, fragments, matrix parameters and URL-encoded form bodies, the names `key` and `code` are masked too (OAuth and one-time codes). In JSON and in multipart form fields, `code` is not masked.
 
 ### Values anywhere {#values}
 
@@ -33,7 +33,7 @@ Wherever they appear (headers, bodies, URLs, error texts):
 - JWTs (`eyJ…` with three parts);
 - `Bearer`, `Basic` or `Token` followed by a credential;
 - email addresses;
-- card numbers: 15 or 16 digits that pass the Luhn check, also with spaces or dashes.
+- card numbers: 15 or 16 digits that start with 2–6 and pass the Luhn check, also with spaces or dashes between groups of four.
 
 ### URLs {#urls}
 
@@ -52,7 +52,7 @@ In a masked file:
 - binary request and response bodies (protobuf, gRPC, compressed data, files) are left out, with the note *Binary body omitted in safe mode (N bytes)*;
 - file parts of a multipart upload are replaced by a size note; the other form fields are masked as usual;
 - binary WebSocket messages are left out, with a note;
-- images, fonts, audio and video are **kept**.
+- images, fonts, audio and video in **responses** are **kept**. A binary request body is always left out.
 
 A JSON body that has nothing to mask keeps its original text.
 
@@ -70,7 +70,7 @@ These stay in the file:
 - images, which can show personal data;
 - headers that the rules do not name, for example custom tracking headers.
 
-Some values are masked although they are not secret, because their name matches a rule: for example `cardType`, `sessionCount`, `emailVerified` or an `address` field that is not a postal address. This makes the file safer, not wrong.
+Some values are masked although they are not secret, because their name matches a rule: for example `cardType`, `sessionCount`, `phoneModel` or an `address` field that is not a postal address. This makes the file safer, not wrong. JSON `true`/`false`, `null` and empty values under a matching key are not masked.
 
 ## The masking button {#turn-off}
 

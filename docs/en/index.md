@@ -7,7 +7,7 @@ It records only: there is no map, rewrite or breakpoints. These docs are for ver
 
 ## Start here {#start}
 
-1. [Install](install.md) the app and adb.
+1. [Download and install](install.md#download) the app, then install adb. Do not install Python or mitmproxy: the installer includes them.
 2. [Record for the first time](first-recording.md): connect the phone, put the certificate on it, press **Record**.
 3. Something does not work? See [Troubleshooting](troubleshooting.md) and the [FAQ](faq.md).
 
@@ -24,7 +24,7 @@ It does **not** record:
 
 ## What you get {#output}
 
-A file `<date>_<time>_<phone>.safe.har` in `~/SafeHAR Recordings`. Tokens, cookies, passwords, emails and card numbers in it are replaced by `[REDACTED]`.
+A file `<date>_<time>_<phone>.safe.har` in the `SafeHAR Recordings` folder in your home folder. Tokens, cookies, passwords, emails and card numbers in it are replaced by `[REDACTED]`.
 It opens in Chrome DevTools and Charles. See [Files and formats](files.md) and [Masking](masking.md).
 
 ## Status of this version {#status}
@@ -32,8 +32,8 @@ It opens in Chrome DevTools and Charles. See [Files and formats](files.md) and [
 | Area | Status |
 |---|---|
 | macOS on Apple silicon | Built and tested (macOS 26, an Android 17 phone over USB, an Android 16 emulator). |
-| Windows x64, Linux x64, Intel Mac | Installers built and self-tested by CI (the app starts, and mitmproxy writes a masked HAR). Not yet tested with a real phone. |
-| Signing | Ad-hoc only. Not signed with an Apple Developer ID, not notarized: macOS shows a warning the first time. |
+| Windows x64, Linux x64, Intel Mac | Installers built and self-tested by CI (the packaged app starts, records one request through its mitmproxy and saves a masked HAR). Not yet tested with a real phone. |
+| Signing | Not signed. macOS: ad-hoc only, not notarized, so Gatekeeper warns the first time. Windows: SmartScreen warns. See [Install](install.md). |
 | Open a HAR file in the app | Planned, not done. Use Chrome DevTools or Charles. |
 | Mocks, rewrite, breakpoints | Not planned for now. |
 

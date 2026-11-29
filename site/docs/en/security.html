@@ -42,9 +42,9 @@
 <h2 id="limits">What the app cannot protect <a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li>Masking is a safety net, not a guarantee. See <a href="masking.html#not-masked">What is not masked</a>.</li><li>Anyone who can use your user account can read your recordings and the CA key.</li><li>A recording shows which hosts and paths an app uses, even when all values are masked.</li><li>Unmasked files hold passwords and tokens in clear text.</li></ul>
 <h2 id="app">The app itself <a class="anchor" href="#app" aria-hidden="true" tabindex="-1">#</a></h2>
-<ul><li>The app contains the official mitmproxy 12.3.1 build, unchanged. The build checks its SHA-256 against a pinned value for each OS.</li><li>The macOS app is ad-hoc signed and not notarized in this version, so macOS cannot confirm who made it. Download the <code>.dmg</code> only from the project's GitHub Releases page.</li></ul>
+<ul><li>The app contains the official mitmproxy 12.3.1 build, unchanged. The build checks its SHA-256 against a pinned value for each OS.</li><li>The macOS app is ad-hoc signed and not notarized in this version. The installers are not signed, so macOS and Windows cannot confirm who made them. Download them only from the <a href="https://github.com/RomanTsisyk/SafeHAR/releases">GitHub Releases page</a> and compare the SHA-256 with <code>SHA256SUMS.txt</code>. See <a href="install.html#download">Download</a>.</li></ul>
 <h2 id="report">Reporting a security problem <a class="anchor" href="#report" aria-hidden="true" tabindex="-1">#</a></h2>
-<p>Report it privately to the author through "Report a vulnerability" on the project's GitHub Security page, not in a public issue. Do not attach recordings.</p>
+<p>Report it privately: open the <a href="https://github.com/RomanTsisyk/SafeHAR/security">Security tab</a> of the repository and click <strong>Report a vulnerability</strong>. Do not use a public issue. Do not attach recordings.</p>
     </article>
     <nav class="pager"><a class="pn prev" href="files.html"><span>Previous</span>Files and formats</a><a class="pn next" href="build.html"><span>Next</span>Build from source</a></nav>
     <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>

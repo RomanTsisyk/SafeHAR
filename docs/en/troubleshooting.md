@@ -7,13 +7,15 @@ Find your symptom. Texts in **bold** are the exact texts the app shows.
 ### adb not found {#adb-missing}
 
 The app cannot find adb. Install Android platform-tools, or set the path in Settings → **Tools** → adb.
-If adb works in Terminal but not in the app, the app does not see your shell's `PATH` (common with Homebrew). Set `/opt/homebrew/bin/adb` or the output of `which adb`. See [Install → adb](install.md#adb).
+If adb works in a terminal but not in the app, the app does not see the `PATH` of your shell (on macOS this is common with Homebrew). Set the full path in Settings: the output of `which adb` (macOS, Linux) or `where adb` (Windows). See [Install → adb](install.md#adb).
 
 ### No phone connected / Waiting for a phone… {#no-phone}
 
 - Use a USB cable that carries data (some cables only charge).
 - Turn on USB debugging in Developer options.
-- Run `adb devices` in Terminal. If the phone is not there either, the problem is between the phone and adb, not in SafeHAR.
+- Windows: install the USB driver of the phone maker.
+- Linux: if `adb devices` says `no permissions`, add your user to the `plugdev` group and reconnect the phone.
+- Run `adb devices` in a terminal (Windows: PowerShell). If the terminal does not know `adb`, use its full path (see [Install → adb](install.md#adb)). If the phone is not there either, the problem is between the phone and adb, not in SafeHAR.
 - In the phone menu choose **Look for phones again**.
 
 ### tap Allow on the phone {#unauthorized}
@@ -36,16 +38,16 @@ The text after the colon says why. Common reasons:
 
 | Text | What to do |
 |---|---|
-| **mitmproxy (mitmdump) not found. Set its path in Settings.** | The built-in mitmproxy is missing or a wrong path is set. Clear Settings → Tools → mitmdump, or reinstall the app. |
+| **mitmproxy (mitmdump) not found. Set its path in Settings.** | Do not install mitmproxy. The built-in copy is missing or could not be unpacked. Check that the app data folder is writable and the disk is not full, then start the app again. If the text stays, install the app again. |
 | **The engine files are missing from the app.** | The app is damaged. Reinstall it. |
 | **adb reverse failed on …** | Reconnect the phone, check `adb devices`, try again. |
-| **Could not set the proxy on …** | The phone refused the command. Run `adb shell settings put global http_proxy :0` in Terminal to see the error. |
+| **Could not set the proxy on …** | The phone refused the command. Run `adb shell settings put global http_proxy :0` in a terminal to see the error. |
 | **The engine did not start in 90 s.** | See [Starting takes long](#slow-start). |
 | … address already in use … | Another program uses the port and the 19 ports after it. Set another port in Settings. |
 
 ### Starting takes long {#slow-start}
 
-The notice **Still starting… If the system asks whether SafeHAR may access files in …** means macOS is waiting for you: allow access to the recordings folder. The dialog can be behind other windows.
+The notice **Still starting…** shows when a start takes more than 8 seconds. On macOS the system can wait for you: allow access to the recordings folder. The dialog can be behind other windows. On Windows and Linux, wait: the app stops the start after 90 seconds.
 The first start after an install also takes longer, because the app unpacks mitmproxy.
 
 ## No requests, or some are missing {#no-requests}
@@ -68,7 +70,7 @@ To check the phone proxy: `adb shell settings get global http_proxy` prints `127
 | **Not recorded, passed through: N hosts that do not trust the proxy certificate (…)** | The phone rejected the certificate for these hosts. Normal for Google and system services. If your app's host is listed, see [No requests](#no-requests). |
 | **Connection from the proxy to HOST failed: REASON.** | See [Server TLS errors](#server-tls). |
 | **No phone selected. The proxy listens on 127.0.0.1:PORT.** | You chose **No phone**. See [Without a phone](recording.md#manual). |
-| **HOST was disconnected. The phone turned its proxy off by itself, and the recording was stopped and saved.** | The cable was pulled or adb lost the phone. Nothing to undo. |
+| **PHONE was disconnected. The phone turned its proxy off by itself, and the recording was stopped and saved.** | The cable was pulled or adb lost the phone. Nothing to undo. |
 | **The recording engine stopped (code N). The phone proxy was turned off. What was recorded is saved.** | mitmdump ended by itself. The last lines of its log are in the notice (click it). Try again; if it repeats, run the [self-test](install.md#self-test). |
 | **The last run did not end cleanly. The proxy on SERIAL was turned off.** | The app found a proxy left by a crash and undid it. Nothing to do. |
 | **Recovered N requests from an unfinished recording: FILE** | A recording that was not saved is now a `.recovered` file. See [Crash recovery](recording.md#recovery). |
@@ -90,14 +92,13 @@ To check the phone proxy: `adb shell settings get global http_proxy` prints `127
 
 | Text | What to do |
 |---|---|
-| **adb not found.** | See [adb not found](#adb-missing). |
-| **Connect and select a phone first.** | Choose the phone in the phone menu. |
-| **Could not make the proxy certificate. Check the mitmdump path in Settings.** | Clear Settings → Tools → mitmdump. Check that the app data folder is writable. Run the [self-test](install.md#self-test). |
+| **Copy to phone** is greyed out | No phone is selected, or adb was not found. Choose the phone in the phone menu; see [adb not found](#adb-missing). |
+| **Could not make the proxy certificate. Check the mitmdump path in Settings.** | Do not install mitmproxy. Clear Settings → Tools → mitmdump. Check that the app data folder is writable. Run the [self-test](install.md#self-test). |
 | **Could not copy the certificate: …** | adb could not write to Download. Unlock the phone and try again. |
 
 ## The details pane {#details}
 
-**Could not read this request. The recording file may have been moved or deleted.** The details are read from the work file of the recording. After a new recording starts or the files are moved, older rows cannot be opened. Open the saved `.har` file in another tool.
+**Could not read this request. The recording file may have been moved or deleted.** The details are read from the work file of the recording. If the work folder in `.sessions` was moved or deleted, the rows of that recording cannot be opened. Open the saved `.har` file in another tool.
 
 ## The phone has no internet {#no-internet}
 
@@ -113,6 +114,10 @@ Or start SafeHAR with the phone connected: it undoes a proxy it left.
 
 See [Install → macOS](install.md#macos): right-click → Open → Open, **Open Anyway** in System Settings, or the `xattr` command.
 
+## Windows blocks the installer {#smartscreen}
+
+SmartScreen warns because the file is not signed. Click **More info** → **Run anyway**. See [Install](install.md#windows).
+
 ## Still stuck {#help}
 
-Report the problem in the project's GitHub issues. Include the output of the [self-test](install.md#self-test), your macOS version, the phone model and Android version, and the text of the notice. Never attach an `.UNMASKED.har` file.
+Report the problem in the [GitHub issues](https://github.com/RomanTsisyk/SafeHAR/issues). Include the result of the [self-test](install.md#self-test), your system and its version, the installer file you used, the phone model and Android version, and the text of the notice. Never attach an `.UNMASKED.har` file.

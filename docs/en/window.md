@@ -2,6 +2,8 @@
 
 ![The main window](../../site/img/screens/06-overview-light.png "Top bar, filter bar, request list, details pane and status bar.")
 
+On Windows and Linux use **Ctrl** where this page says **⌘**.
+
 ## Top bar {#top-bar}
 
 From left to right:
@@ -11,7 +13,7 @@ From left to right:
 | Phone menu | Chooses the phone. Shows each connected phone with its serial number and state. Also: **No phone: set the proxy by hand** and **Look for phones again**. The list refreshes every 3 seconds. |
 | **Record** / **Stop and save** | Starts or stops the recording (<kbd>⌘R</kbd>). While the proxy starts it says **Starting…**; while the file is written, **Saving…**. |
 | **REC** label | Red, during a recording: the time and the number of requests. |
-| **Show file** | After a save: opens the folder with the file selected. |
+| **Show file** | After a save: opens the folder (with the file selected where the system supports it). |
 | Masking button | **Private data hidden** (green) or **Private data visible** (orange). Click to change it before a recording. See [Masking](masking.md#turn-off). |
 | Key button | The certificate dialog. See [Certificate on the phone](certificate.md). |
 | Settings button | Settings (<kbd>⌘,</kbd>). See [Settings](settings.md). |
@@ -20,7 +22,7 @@ During a recording you cannot change the phone, the masking or the settings.
 
 ## Notices {#notices}
 
-Notices are bars under the top bar. Blue is information, yellow is a warning. Click a notice to show all of its text; click again to make it short. The X closes it.
+Notices are bars under the top bar. A notice with a blue (i) icon is information. A yellow notice with a warning icon is a warning. Click a notice to show all of its text; click again to make it short. The X closes it.
 When there are more than three, **+ N more notices** shows the rest.
 
 ![Notices](../../site/img/screens/12-notices-light.png "Three notices: the certificate tip, hosts that do not trust the proxy certificate, and a server TLS error with a hint.")
@@ -30,7 +32,7 @@ Every notice and what to do: [Troubleshooting](troubleshooting.md#notices).
 ## Filter bar {#filter}
 
 - **Filter box** (<kbd>⌘F</kbd>): type words separated by spaces. A request is shown when **every** word matches: the word is part of the URL, or it is the method (`post`), or it is the status (`404`). Not case-sensitive. <kbd>Esc</kbd> clears the box.
-- **Status buttons:** **All**, **2xx**, **3xx**, **4xx**, **5xx**, **Failed**. Each shows its count. **Failed** means there was no response (for example a connection error).
+- **Status buttons:** **All**, **2xx**, **3xx**, **4xx**, **5xx**, **Failed**. Each one except **All** shows its count. **Failed** means there was no response (for example a connection error).
 - On the right: the number of requests shown, and the trash button that clears the list (<kbd>⌘K</kbd>). Clearing is off during a recording. It clears only the list on screen; a saved file stays.
 
 ![Filter by status](../../site/img/screens/09-filter-errors-light.png "The Failed filter shows only requests that got no response.")
@@ -81,8 +83,6 @@ Text in the details can be selected and copied with <kbd>⌘C</kbd>.
 At the bottom: the state (**Ready**, **Starting the proxy…**, **Recording** and the phone, **Saving…**), the number of requests and their total size, the name of the saved file (click to open the folder), the masking setting, and the versions of the app and of mitmproxy.
 
 ## Keyboard and menu {#keys}
-
-On Windows and Linux use **Ctrl** instead of **⌘**.
 
 | Keys | Action | Menu |
 |---|---|---|

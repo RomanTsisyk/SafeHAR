@@ -31,7 +31,7 @@
 <ol><li>Connect the phone and choose it in the phone menu.</li><li>Press the key button at the top (or Tools → <strong>Proxy Certificate…</strong>), then <strong>Copy to phone</strong>.</li></ol>
 <p>The app makes the CA the first time it needs it (it starts mitmproxy for a moment). Then adb copies the certificate to <code>/sdcard/Download/safehar-ca.crt</code> on the phone. The certificate is the same for every phone that this computer records. It contains no private key.</p>
 <figure class="shot"><a href="../../img/screens/18-certificate-light.png" target="_blank" rel="noopener"><picture><source media="(prefers-color-scheme: dark)" srcset="../../img/screens/18-certificate-dark.png"><img src="../../img/screens/18-certificate-light.png" alt="The certificate dialog" loading="lazy"></picture></a><figcaption>The certificate dialog. After Copy to phone, step 1 shows a check mark.</figcaption></figure>
-<p>If the dialog says <strong>Connect and select a phone first</strong>, choose the phone in the phone menu. If it says <strong>Could not make the proxy certificate</strong>, see <a href="troubleshooting.html#certificate">Troubleshooting</a>.</p>
+<p>If <strong>Copy to phone</strong> is greyed out, choose the phone in the phone menu first. If it says <strong>Could not make the proxy certificate</strong>, see <a href="troubleshooting.html#certificate">Troubleshooting</a>.</p>
 <h2 id="install">Install it on the phone <a class="anchor" href="#install" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Android does not let an app install a CA. You install it by hand, in the phone's Settings.</p>
 <p><strong>The quick way on any phone:</strong> open Settings, search for <strong>CA certificate</strong>, open the result, choose <code>safehar-ca.crt</code> in Download.</p>
@@ -65,7 +65,7 @@
 <p>Remove it when you stop testing. Anyone who has the CA key from the app data folder of this computer can read the HTTPS traffic of a phone that trusts it.</p>
 <h2 id="new-ca">Make a new certificate <a class="anchor" href="#new-ca" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>To make a new CA (for example after the computer was shared or the key may have leaked):</p>
-<ol><li>Quit SafeHAR.</li><li>Delete the <code>mitmproxy</code> folder in the app data folder (on macOS: <code>~/Library/Application Support/SafeHAR/mitmproxy</code>).</li><li>Start the app and <strong>Copy to phone</strong> again. Remove the old certificate from every phone.</li></ol>
+<ol><li>Quit SafeHAR.</li><li>Delete the <code>mitmproxy</code> folder in the <a href="files.html#app-data">app data folder</a>.</li><li>Start the app and <strong>Copy to phone</strong> again. Remove the old certificate from every phone.</li></ol>
 <h2 id="notice">The "First time with this phone?" notice <a class="anchor" href="#notice" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The notice shows at the start of a recording until <strong>Copy to phone</strong> works once. After that it does not show again, for any phone, because the app does not know which phones have the certificate. Close it with its X.</p>
     </article>

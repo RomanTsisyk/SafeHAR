@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Security problem or masking leak
+    url: https://github.com/RomanTsisyk/SafeHAR/security/advisories/new
+    about: Report it privately. Do not open a public issue.
+  - name: Documentation
+    url: https://romantsisyk.github.io/SafeHAR/docs/
+    about: Install, first recording, troubleshooting.

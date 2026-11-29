@@ -1,5 +1,9 @@
 # FAQ
 
+## Do I need Python, Java or mitmproxy? {#python}
+
+No. The installer includes its own Java runtime and mitmproxy. Install only adb. See [Install](install.md).
+
 ## Is it free? {#free}
 
 Yes. The licence is the Apache License 2.0 with the Commons Clause: you may use, change and share the app for free, also inside a company and for commercial work. You may not sell it, or a product or paid service (hosting, support) whose value comes mainly from it. mitmproxy, which it contains, is MIT-licensed.
@@ -47,11 +51,11 @@ Yes, for one recording: click **Private data hidden** before you press **Record*
 
 ## Can I change the masking rules? {#rules}
 
-Not in the app yet. The rules are in the source code (`engine/redact.py`). The offline HAR viewer in the source code (`viewer/`) has editable rules and can make a new safe copy of a file.
+Not in the app yet. The rules are in the source code (`engine/redact.py`). The offline HAR viewer in the [source code](https://github.com/RomanTsisyk/SafeHAR/tree/main/viewer) has editable rules and can make a new safe copy of a file. Build it with `python3 -I viewer/build.py`. The installers do not contain it.
 
 ## Can I open a HAR file in SafeHAR? {#open-har}
 
-Not yet (planned). Use Chrome DevTools (Network → Import HAR), Charles (File → Import), or the offline HAR viewer in the source code.
+Not yet (planned). Use Chrome DevTools (Network → Import HAR), Charles (File → Import), or the offline HAR viewer (see [Files and formats](files.md#open)).
 
 ## Does the app send anything to the internet? {#telemetry}
 
@@ -63,7 +67,7 @@ The watchdog on the phone turns the proxy off within about a second, and the nex
 
 ## Where are my files? {#where}
 
-Recordings: `~/SafeHAR Recordings` (you can change it in Settings). App data: see [Files and formats](files.md#app-data).
+Recordings: `SafeHAR Recordings` in your home folder (Windows: `C:\Users\<you>\SafeHAR Recordings`). You can change it in Settings. App data: see [Files and formats](files.md#app-data).
 
 ## How do I remove everything? {#uninstall}
 

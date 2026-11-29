@@ -53,8 +53,8 @@ The proxy CA is made on your computer the first time it is needed and is unique 
 ## The app itself {#app}
 
 - The app contains the official mitmproxy 12.3.1 build, unchanged. The build checks its SHA-256 against a pinned value for each OS.
-- The macOS app is ad-hoc signed and not notarized in this version, so macOS cannot confirm who made it. Download the `.dmg` only from the project's GitHub Releases page.
+- The macOS app is ad-hoc signed and not notarized in this version. The installers are not signed, so macOS and Windows cannot confirm who made them. Download them only from the [GitHub Releases page](https://github.com/RomanTsisyk/SafeHAR/releases) and compare the SHA-256 with `SHA256SUMS.txt`. See [Download](install.md#download).
 
 ## Reporting a security problem {#report}
 
-Report it privately to the author through "Report a vulnerability" on the project's GitHub Security page, not in a public issue. Do not attach recordings.
+Report it privately: open the [Security tab](https://github.com/RomanTsisyk/SafeHAR/security) of the repository and click **Report a vulnerability**. Do not use a public issue. Do not attach recordings.

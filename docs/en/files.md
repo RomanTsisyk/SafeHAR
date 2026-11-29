@@ -2,7 +2,7 @@
 
 ## Recording file names {#names}
 
-Recordings go to the recordings folder (default `~/SafeHAR Recordings`). The name is the start time and the phone model:
+Recordings go to the recordings folder. Default: `SafeHAR Recordings` in your home folder (Windows: `C:\Users\<you>\SafeHAR Recordings`). The name is the start time and the phone model:
 
 `2026-11-23_101502_Pixel-8.safe.har`
 
@@ -29,20 +29,21 @@ Without a phone, the name is only the date and time. Characters other than lette
 | Inside | What it is |
 |---|---|
 | `settings.json` | The [settings](settings.md). |
+| `app.lock` | Makes sure only one SafeHAR runs per user. |
 | `phone-state.json` | Exists only while a phone is set up for recording: the serial, port and earlier proxy, so a crash can be undone at the next start. |
 | `mitmproxy/mitmproxy-ca.pem`, `mitmproxy-ca.p12` | The proxy CA **with its private key**. Keep it private. |
-| `mitmproxy/mitmproxy-ca-cert.pem`, `.cer`, `.p12` | The CA certificate only (no key). The `.cer` goes to the phone. |
+| `mitmproxy/mitmproxy-ca-cert.pem`, `.cer`, `.p12` | The CA certificate only (no key). The `.cer` goes to the phone as `safehar-ca.crt`. |
 | `mitmproxy/mitmproxy-dhparam.pem` | TLS parameters made with the CA. |
 | `mitmproxy/upstream-trust.pem` | Only with a company CA set: your CA plus the public roots. |
 | `mitmproxy/installed-hint` | Marks that **Copy to phone** worked once. |
-| `engines/<id>/` | The built-in mitmproxy, unpacked on first start. Replaced when the app is updated. |
+| `engines/<id>/` | The built-in mitmproxy, unpacked on first start. Replaced when an update brings a different mitmproxy build. |
 
 ### Recordings folder {#recordings-folder}
 
 | Inside | What it is |
 |---|---|
 | `*.har` | The recordings. |
-| `.sessions/<name>/` | The work folder of a recording: `entries.jsonl` (one masked HAR entry per line), `meta.json` (name and masking), `saved` (written after the save). Deleted when the next recording starts or the app quits. A folder without `saved` is recovered at the next start. |
+| `.sessions/<name>/` | The work folder of a recording: `entries.jsonl` (one HAR entry per line; masked when masking is on), `meta.json` (name and masking), `saved` (written after the save). Deleted when the next recording starts or the app quits. A folder without `saved` is recovered at the next start. |
 
 ### Permissions {#permissions}
 
@@ -73,7 +74,7 @@ A standard HAR 1.2 file, UTF-8, the same entry format as mitmproxy's own HAR exp
 | `Contents of N file part(s) omitted in safe mode.` | Masked file: uploaded files left out. |
 | `Binary message omitted in safe mode (N bytes).` | Masked file: binary WebSocket message left out. |
 | `[binary omitted in safe mode: N bytes]` | Inside a multipart body: one binary part. |
-| `_truncated: N` on a WebSocket message | The text message was longer than 65,536 characters and was cut; N is its real length. |
+| `_truncated: N` on a WebSocket message | The message was longer than 65,536 characters (a binary message: of base64) and was cut; N is its real length. |
 
 ## Open the file {#open}
 
@@ -82,7 +83,7 @@ A standard HAR 1.2 file, UTF-8, the same entry format as mitmproxy's own HAR exp
 | Chrome or Edge DevTools | Network tab → Import HAR (the up-arrow button), or drag the file onto the Network tab. |
 | Firefox DevTools | Network tab → the gear menu → Import HAR. |
 | Charles | File → Import. |
-| Offline HAR viewer | In the source code, `viewer/dist/har-viewer.html`: drag the file onto the page. It is not part of the `.dmg`. |
+| Offline HAR viewer | Build it from the [source code](https://github.com/RomanTsisyk/SafeHAR/tree/main/viewer) with `python3 -I viewer/build.py`, then open `viewer/dist/har-viewer.html` and drag the file onto the page. The installers do not contain it. |
 | Any text editor | It is JSON. Large files are easier in a JSON viewer. |
 
 SafeHAR itself cannot open a HAR file yet (planned).

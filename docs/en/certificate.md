@@ -13,7 +13,7 @@ The certificate is the same for every phone that this computer records. It conta
 
 ![The certificate dialog](../../site/img/screens/18-certificate-light.png "The certificate dialog. After Copy to phone, step 1 shows a check mark.")
 
-If the dialog says **Connect and select a phone first**, choose the phone in the phone menu. If it says **Could not make the proxy certificate**, see [Troubleshooting](troubleshooting.md#certificate).
+If **Copy to phone** is greyed out, choose the phone in the phone menu first. If it says **Could not make the proxy certificate**, see [Troubleshooting](troubleshooting.md#certificate).
 
 ## Install it on the phone {#install}
 
@@ -88,7 +88,7 @@ Remove it when you stop testing. Anyone who has the CA key from the app data fol
 
 To make a new CA (for example after the computer was shared or the key may have leaked):
 1. Quit SafeHAR.
-2. Delete the `mitmproxy` folder in the app data folder (on macOS: `~/Library/Application Support/SafeHAR/mitmproxy`).
+2. Delete the `mitmproxy` folder in the [app data folder](files.md#app-data).
 3. Start the app and **Copy to phone** again. Remove the old certificate from every phone.
 
 ## The "First time with this phone?" notice {#notice}

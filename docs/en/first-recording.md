@@ -1,12 +1,15 @@
 # First recording
 
+Before you start: [install](install.md) SafeHAR and adb.
+
 This takes about five minutes the first time. Later recordings are one click.
 
 ## 1. Connect the phone {#connect}
 
-1. On the phone, turn on **Developer options** and **USB debugging**.
-2. Connect the phone by USB. When the phone asks **Allow USB debugging?**, tap **Allow**.
-3. Start SafeHAR. The phone shows in the phone menu at the top left. If it is the only phone, the app picks it. Next time the app picks the phone you used last.
+1. On the phone, open Settings → About phone and tap **Build number** seven times (Samsung: Settings → About phone → Software information).
+2. Open Settings → System → **Developer options** and turn on **USB debugging**.
+3. Connect the phone by USB. When the phone asks **Allow USB debugging?**, tap **Allow**.
+4. Start SafeHAR (Windows, Linux: the launcher path is in [Windows](install.md#windows), [Linux](install.md#linux)). The phone shows in the phone menu at the top left. If it is the only phone, the app picks it. Next time the app picks the phone you used last.
 
 ![The first screen with a phone found over USB](../../site/img/screens/01-welcome-light.png "The first screen: the phone is found and ready to record.")
 
@@ -31,7 +34,7 @@ See [Which apps trust it](certificate.md#which-apps).
 
 ## 4. Record {#record}
 
-1. Press **Record** (<kbd>⌘R</kbd>). The app sets the proxy on the phone. This takes 1–3 seconds.
+1. Press **Record** (<kbd>⌘R</kbd>; Windows, Linux: <kbd>Ctrl+R</kbd>). The app sets the proxy on the phone. This takes 1–3 seconds.
 2. Use your app on the phone. Requests show up in the list as they finish.
 3. Click a request to see its details on the right.
 
@@ -39,7 +42,7 @@ See [Which apps trust it](certificate.md#which-apps).
 
 ## 5. Stop and save {#save}
 
-Press **Stop and save** (<kbd>⌘R</kbd>). The app turns the phone proxy off and writes the HAR file to the recordings folder.
+Press **Stop and save** (<kbd>⌘R</kbd>; Windows, Linux: <kbd>Ctrl+R</kbd>). The app turns the phone proxy off and writes the HAR file to the recordings folder.
 **Show file** opens the folder.
 
 ![After the save](../../site/img/screens/14-saved-light.png "Saved: the file name shows in the status bar, and Show file opens the folder.")

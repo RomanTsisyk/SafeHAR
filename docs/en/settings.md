@@ -1,6 +1,6 @@
 # Settings
 
-Open with the settings button, Tools → **Settings…** or <kbd>⌘,</kbd>. Press **Save** to keep the changes. Settings are locked during a recording.
+Open with the settings button, Tools → **Settings…** or <kbd>⌘,</kbd> (Windows, Linux: <kbd>Ctrl+,</kbd>). Press **Save** to keep the changes. Settings are locked during a recording.
 
 ![Settings](../../site/img/screens/17-settings-light.png "The settings dialog.")
 
@@ -17,7 +17,7 @@ On macOS the title bar takes the new theme at the next start.
 
 ## Language {#language}
 
-English, Українська, Polski, Čeština, Deutsch, Français, Italiano, Español, or **Same as the system** (key `language`: `system` or a code such as `uk`). The text changes at once. If the system language is not one of these, English is used. Some translations are not yet reviewed by native speakers. The macOS app menu (About, Hide, Quit) stays in English.
+English, Українська, Polski, Čeština, Deutsch, Français, Italiano, Español, or **Same as the system** (key `language`: `system` or a code such as `uk`). The text changes when you press **Save**, without a restart. If the system language is not one of these, English is used. Some translations are not yet reviewed by native speakers. The macOS app menu (About, Hide, Quit) stays in English.
 
 ## Recording {#recording}
 

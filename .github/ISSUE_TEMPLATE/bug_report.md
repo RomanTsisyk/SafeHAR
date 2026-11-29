@@ -18,11 +18,15 @@ labels: bug
 
 ## System
 
-- OS and version:
+- OS and version (macOS / Windows / Linux):
+- Installer file (dmg / msi / portable zip / deb / portable tar.gz):
 - SafeHAR version:
+- adb version (`adb version`):
 - Phone model and Android version:
 
-## Logs
+## Self-test result and notice text
+
+Run the self-test Run the self-test: https://romantsisyk.github.io/SafeHAR/docs/en/install.html#self-test. Paste its output or exit code, and the text of the notice in the app.
 
 ```text
 
