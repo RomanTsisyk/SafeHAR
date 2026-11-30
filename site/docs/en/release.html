@@ -27,7 +27,7 @@
     <article>
 <h1>Release checklist</h1>
 <p>The CI workflow (<code>.github/workflows/build.yml</code>) builds every installer and self-tests the packaged app; it runs on every push to <code>main</code>, on every pull request and on every tag <code>v*</code>. The self-test proves that the packaged app starts, records one request through its mitmproxy and saves a masked HAR. It cannot prove the parts that need a person, a phone and a real desktop. Check those by hand before a release.</p>
-<div class="note warn"><p>As of 0.2.1, only the macOS Apple silicon build has been installed and tested with a phone. CI builds and self-tests the other builds. Check them with a phone and fix this page.</p></div>
+<div class="note warn"><p>As of 0.2.2, only the macOS Apple silicon build has been installed and tested with a phone. CI builds and self-tests the other builds. Check them with a phone and fix this page.</p></div>
 <h2 id="before">0. Before you tag <a class="anchor" href="#before" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li>[ ] Version in <code>app/build.gradle.kts</code> (<code>packageVersion</code>, macOS <code>packageVersion</code>) and <code>Har.VERSION</code> in <code>Har.kt</code>.</li><li>[ ] Version in <code>site/index.html</code>, <code>site/docs/build.py</code> (<code>VERSION</code>), <code>README.md</code> (Status), <code>SECURITY.md</code> (Supported versions) and the docs pages that name it (<code>docs/en/index.md</code>, <code>install.md</code>, <code>files.md</code>, <code>build.md</code> and <code>release.md</code>).</li><li>[ ] mitmproxy SHA-256 pinned for every archive in <code>app/build.gradle.kts</code> (<code>mitmSha256</code>).</li><li>[ ] All three test suites pass (see <a href="build.html#tests">Build</a>).</li><li>[ ] Screenshots rendered again and copied to <code>site/img/screens/</code> if the UI changed.</li><li>[ ] <code>python3 -I site/docs/build.py --check</code> reports 0 problems.</li><li>[ ] Commit the rebuilt <code>site/docs/</code>: a push to <code>main</code> that changes <code>site/</code> publishes the site. The site shows the new version from this push. Publish the draft soon after.</li><li>[ ] The "Status of this version" table on the docs home page is true.</li></ul>
 <h2 id="tag">1. Tag <a class="anchor" href="#tag" aria-hidden="true" tabindex="-1">#</a></h2>
@@ -50,7 +50,7 @@
 <p>Publish the draft. Then check that the <strong>Download</strong> button on the product page opens the new release.</p>
     </article>
     <nav class="pager"><a class="pn prev" href="contributing.html"><span>Previous</span>Contributing</a></nav>
-    <footer>SafeHAR docs · version 0.2.1. Facts checked against the code of this version.</footer>
+    <footer>SafeHAR docs · version 0.2.2. Facts checked against the code of this version.</footer>
   </main>
   <nav class="toc" aria-label="On this page"><p class="navsec">On this page</p><ul><li><a href="#before">0. Before you tag</a></li><li><a href="#tag">1. Tag</a></li><li><a href="#download">2. Get and check the files</a></li><li><a href="#install">3. Install and start</a></li><li><a href="#phone">4. Checks with a phone</a></li><li><a href="#report">5. Report</a></li><li><a href="#publish">6. Publish</a></li></ul></nav>
 </div>

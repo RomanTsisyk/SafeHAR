@@ -28,7 +28,7 @@ Read the docs at https://romantsisyk.github.io/SafeHAR/docs/, or read the Markdo
 
 Product page: https://romantsisyk.github.io/SafeHAR/ (source: [`site/index.html`](site/index.html)). Download: [Releases](https://github.com/RomanTsisyk/SafeHAR/releases/latest).
 
-## Status (0.2.1)
+## Status (0.2.2)
 
 - macOS on Apple silicon: built and tested with a real Android 17 phone. Ad-hoc signed, not notarized (Gatekeeper warning the first time).
 - Windows x64, Intel Mac and Linux x64: installers built and self-tested by CI (the packaged app starts, records one request through its mitmproxy and saves a masked HAR). Not yet tested with a real phone. Unsigned: Windows shows a SmartScreen warning.

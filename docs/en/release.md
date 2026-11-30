@@ -2,7 +2,7 @@
 
 The CI workflow (`.github/workflows/build.yml`) builds every installer and self-tests the packaged app; it runs on every push to `main`, on every pull request and on every tag `v*`. The self-test proves that the packaged app starts, records one request through its mitmproxy and saves a masked HAR. It cannot prove the parts that need a person, a phone and a real desktop. Check those by hand before a release.
 
-> [!WARNING] As of 0.2.1, only the macOS Apple silicon build has been installed and tested with a phone. CI builds and self-tests the other builds. Check them with a phone and fix this page.
+> [!WARNING] As of 0.2.2, only the macOS Apple silicon build has been installed and tested with a phone. CI builds and self-tests the other builds. Check them with a phone and fix this page.
 
 ## 0. Before you tag {#before}
 

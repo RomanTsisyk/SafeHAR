@@ -34,11 +34,11 @@ The phone must never stay with a proxy that leads nowhere: it would have no inte
 | What happens | What turns the proxy off | Recording |
 |---|---|---|
 | **Stop and save** | The app. A proxy the phone had before is put back. | Saved. |
-| You close the window | The app stops and saves first. | Saved. |
+| You close the window, or quit on macOS (<kbd>⌘Q</kbd>, the Dock menu) | The app stops and saves first. | Saved. |
 | The app crashes or is killed (`kill -9`) | The watchdog on the phone, within about a second. | Recovered at the next start. |
 | The USB cable is pulled, or adb stops | The watchdog on the phone. | The app notices, stops and saves, and shows **… was disconnected**. |
 | The engine (mitmdump) stops by itself | The app. | Saved. Notice **The recording engine stopped (code N)**. |
-| Quit from the macOS app menu (<kbd>⌘Q</kbd>), log out, shut down, <kbd>Ctrl+C</kbd> in a terminal | The app, best effort, and the watchdog. | Recovered at the next start. |
+| Log out, shut down, <kbd>Ctrl+C</kbd> in a terminal | The app, best effort, and the watchdog. | Recovered at the next start, if the app could not save first. |
 | None of the above worked | The next start of the app. Notice **The last run did not end cleanly. The proxy on … was turned off.** | Recovered at the next start. |
 
 If the app dies, the engine also sees that its link to the app is closed and stops by itself. A proxy server never runs without the app.

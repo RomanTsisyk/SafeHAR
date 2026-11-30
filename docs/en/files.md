@@ -55,7 +55,7 @@ A standard HAR 1.2 file, UTF-8, the same entry format as mitmproxy's own HAR exp
 
 | Field | Value |
 |---|---|
-| `log.creator` | `{"name": "SafeHAR", "version": "0.2.1", "comment": "mitmproxy 12.3.1"}`; in recovered files the comment is `recovered`. |
+| `log.creator` | `{"name": "SafeHAR", "version": "0.2.2", "comment": "mitmproxy 12.3.1"}`; in recovered files the comment is `recovered`. |
 | `log.comment` | `Recorded by SafeHAR. Private data hidden: N values masked.`, or `… Private data NOT hidden.`, or `Recovered by SafeHAR after an unexpected stop.` |
 | `entries[].comment` | An error text, or *WebSocket still open when the recording stopped…* |
 | `entries[]._webSocketMessages` | WebSocket messages (`type` send/receive, `time`, `opcode`, `data`), the format Chrome uses. |

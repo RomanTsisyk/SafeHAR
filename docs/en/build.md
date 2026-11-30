@@ -47,7 +47,7 @@ Windows (PowerShell): `.venv\Scripts\python -m unittest discover -s engine/tests
 - `bundleMitmproxy` downloads the official mitmproxy 12.3.1 build for the building system into `.cache/mitmproxy/` and checks its SHA-256. The hashes for macOS (Apple silicon and Intel), Windows x64 and Linux x64 are pinned in `app/build.gradle.kts`; another archive (for example Linux arm64) is accepted and its hash printed: check it and pin it.
 - The archive goes into the app unchanged. On first use the app unpacks it into `engines/<first 16 characters of the hash>/` in the app data folder (system `tar` on macOS and Linux, built-in zip code on Windows). This keeps the notarized signature of `mitmproxy.app` valid on macOS.
 - The macOS `.dmg` gets an **Applications** shortcut added after `packageDmg` (`addApplicationsLinkToDmg`).
-- Versions: `packageVersion = "0.2.1"` and `Har.VERSION`. macOS refuses a bundle version that starts with 0, so the macOS bundle is `1.0.3`.
+- Versions: `packageVersion = "0.2.2"` and `Har.VERSION`. macOS refuses a bundle version that starts with 0, so the macOS bundle is `1.0.4`.
 
 ## Continuous integration {#ci}
 

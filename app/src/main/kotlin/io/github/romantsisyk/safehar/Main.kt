@@ -17,7 +17,9 @@ import androidx.compose.ui.window.MenuBar
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import java.awt.Desktop
 import java.awt.Dimension
+import javax.swing.SwingUtilities
 import java.nio.channels.FileChannel
 import java.nio.channels.FileLock
 import java.nio.file.StandardOpenOption
@@ -52,6 +54,26 @@ private fun takeInstanceLock(): Boolean = runCatching {
     instanceLock != null
 }.getOrDefault(true)
 
+/**
+ * macOS Quit (⌘Q, the Dock menu, log out) skips the window's close request: by default AWT ends the process,
+ * and only the shutdown hook runs (proxy off, no HAR saved). Stop and save first, as a window close does,
+ * then let the quit go on. Other systems have no app-level Quit; there the window close does this.
+ */
+private var quitting = false
+
+private fun installQuitHandler(recorder: Recorder) {
+    if (!Desktop.isDesktopSupported()) return
+    val desktop = Desktop.getDesktop()
+    if (!desktop.isSupported(Desktop.Action.APP_QUIT_HANDLER)) return
+    desktop.setQuitHandler { _, response ->
+        SwingUtilities.invokeLater {
+            if (quitting) return@invokeLater
+            quitting = true
+            recorder.shutdown { response.performQuit() }
+        }
+    }
+}
+
 private fun shortcut(key: Key) = if (Keys.mac) KeyShortcut(key, meta = true) else KeyShortcut(key, ctrl = true)
 
 
@@ -76,7 +98,10 @@ private fun app() = application {
             }
         },
     ) {
-        LaunchedEffect(Unit) { window.minimumSize = Dimension(960, 600) }
+        LaunchedEffect(Unit) {
+            window.minimumSize = Dimension(960, 600)
+            installQuitHandler(recorder)
+        }
         MenuBar {
             Menu(t("menu.recording"), mnemonic = 'R') {
                 Item(

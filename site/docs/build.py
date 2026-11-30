@@ -20,7 +20,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 SRC = os.path.join(ROOT, "docs")
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 
 # (page id, section key). Developer pages exist in English only.
 PAGES = [

@@ -115,25 +115,32 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "SafeHAR"
-            packageVersion = "0.2.1"
+            packageVersion = "0.2.2"
             description = "Records an Android phone's network traffic to a sanitized HAR file."
             vendor = "Roman Tsisyk"
             modules("java.desktop", "java.naming", "jdk.unsupported")
             appResourcesRootDir.set(appResources)
             macOS {
                 // macOS refuses a 0.x bundle version; the app itself reports Har.VERSION.
-                packageVersion = "1.0.3"
+                packageVersion = "1.0.4"
                 bundleID = "io.github.romantsisyk.safehar"
                 dockName = "SafeHAR"
                 iconFile.set(project.file("icons/icon.icns"))
             }
             windows {
+                // A Start-menu entry and a desktop shortcut: without them people cannot find the app after the MSI.
+                menu = true
+                shortcut = true
                 menuGroup = "SafeHAR"
                 upgradeUuid = "4f0f2a0e-6a51-4d1c-9b3e-2b1f6f1d7a11"
                 iconFile.set(project.file("icons/icon.ico"))
             }
             linux {
                 packageName = "safehar"
+                // An application-menu entry (.desktop file) for the .deb.
+                shortcut = true
+                menuGroup = "Development"
+                appCategory = "Development"
                 iconFile.set(project.file("icons/icon.png"))
             }
         }

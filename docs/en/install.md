@@ -19,11 +19,11 @@ Download the file for your system from the [Releases page](https://github.com/Ro
 
 | System | File |
 |---|---|
-| macOS, Apple silicon | `SafeHAR-0.2.1-macos-arm64.dmg` |
-| macOS, Intel | `SafeHAR-0.2.1-macos-x64.dmg` |
-| Windows 10/11 x64 | `SafeHAR-0.2.1-windows-x64.msi`, or `SafeHAR-0.2.1-windows-x64-portable.zip` (no install, no admin rights) |
-| Debian, Ubuntu x64 | `SafeHAR-0.2.1-linux-x64.deb` |
-| Other Linux x64 | `SafeHAR-0.2.1-linux-x64-portable.tar.gz` |
+| macOS, Apple silicon | `SafeHAR-0.2.2-macos-arm64.dmg` |
+| macOS, Intel | `SafeHAR-0.2.2-macos-x64.dmg` |
+| Windows 10/11 x64 | `SafeHAR-0.2.2-windows-x64.msi`, or `SafeHAR-0.2.2-windows-x64-portable.zip` (no install, no admin rights) |
+| Debian, Ubuntu x64 | `SafeHAR-0.2.2-linux-x64.deb` |
+| Other Linux x64 | `SafeHAR-0.2.2-linux-x64-portable.tar.gz` |
 
 The installers are not signed. Download them only from the Releases page. To check a file, compare its SHA-256 with `SHA256SUMS.txt` on the Releases page:
 
@@ -35,7 +35,7 @@ In `SHA256SUMS.txt` a file name can have a `*` in front of it. Ignore the `*`.
 
 ## macOS {#macos}
 
-1. Open `SafeHAR-0.2.1-macos-arm64.dmg` (Intel Mac: `SafeHAR-0.2.1-macos-x64.dmg`) and drag the app onto the **Applications** shortcut.
+1. Open `SafeHAR-0.2.2-macos-arm64.dmg` (Intel Mac: `SafeHAR-0.2.2-macos-x64.dmg`) and drag the app onto the **Applications** shortcut.
 2. Open the app for the first time. It is ad-hoc signed: not signed with an Apple Developer ID and not notarized, so macOS warns you.
    - Right-click the app → **Open** → **Open**.
    - On macOS 15 or later, if that does not offer **Open**: try to open the app once, then System Settings → Privacy & Security → **Open Anyway**.
@@ -48,22 +48,20 @@ xattr -dr com.apple.quarantine "/Applications/SafeHAR.app"
 3. If you keep recordings on another disk, macOS can ask whether SafeHAR may access files on that volume. Allow it.
    The dialog can be behind other windows; after 8 seconds the app shows a notice about it.
 
-macOS shows the bundle version 1.0.3 in Finder's Get Info, because macOS does not accept a version that starts with 0. The app itself is version 0.2.1.
+macOS shows the bundle version 1.0.4 in Finder's Get Info, because macOS does not accept a version that starts with 0. The app itself is version 0.2.2.
 
 ## Windows {#windows}
 
 1. MSI: run the `.msi`. It installs for all users and needs admin rights. Portable: unpack the `-portable.zip`.
 2. SmartScreen warns because the file is not signed. Click **More info** → **Run anyway**.
-3. Start `C:\Program Files\SafeHAR\SafeHAR.exe` (portable: `SafeHAR\SafeHAR.exe` in the unpacked folder).
-4. The MSI of 0.2.1 adds no Start-menu entry and no desktop shortcut. To make one, right-click `SafeHAR.exe` → **Send to** → **Desktop (create shortcut)**.
+3. Start SafeHAR from the Start menu or from the desktop shortcut. The MSI installs the app in `C:\Program Files\SafeHAR\`. Portable: start `SafeHAR\SafeHAR.exe` in the unpacked folder.
 
 Keep the recordings folder and `%APPDATA%\SafeHAR` out of OneDrive.
 
 ## Linux {#linux}
 
-- Debian or Ubuntu: run `sudo apt install ./SafeHAR-0.2.1-linux-x64.deb`, then run `/opt/safehar/bin/SafeHAR`.
-   Version 0.2.1 adds no application-menu entry. The command `dpkg -L safehar | grep bin/` shows the path.
-- Other Linux: run `tar xzf SafeHAR-0.2.1-linux-x64-portable.tar.gz`, then run `SafeHAR/bin/SafeHAR`.
+- Debian or Ubuntu: run `sudo apt install ./SafeHAR-0.2.2-linux-x64.deb`, then start SafeHAR from the application menu (Development), or run `/opt/safehar/bin/SafeHAR`.
+- Other Linux: run `tar xzf SafeHAR-0.2.2-linux-x64-portable.tar.gz`, then run `SafeHAR/bin/SafeHAR`.
 
 ## adb {#adb}
 

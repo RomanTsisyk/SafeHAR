@@ -1,7 +1,7 @@
 # SafeHAR docs
 
 SafeHAR records the network traffic of an Android phone over USB and saves it as a HAR file with private data hidden.
-It records only: there is no map, rewrite or breakpoints. These docs are for version 0.2.1.
+It records only: there is no map, rewrite or breakpoints. These docs are for version 0.2.2.
 
 ![The main window during a recording: the request list on the left, the details of one request on the right](../../site/img/screens/06-overview-light.png "A recording of a made-up shop API. The shield next to a path means that private values in that request are masked.")
 

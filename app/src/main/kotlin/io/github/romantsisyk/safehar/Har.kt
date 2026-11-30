@@ -72,7 +72,7 @@ data class Row(
 }
 
 object Har {
-    const val VERSION = "0.2.1"
+    const val VERSION = "0.2.2"
 
     fun readEntry(entries: Path, row: Row): JsonObject? = runCatching {
         RandomAccessFile(entries.toFile(), "r").use { f ->
